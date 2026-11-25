@@ -1,0 +1,10 @@
+field,definition,dtype,rows,missing,unique
+subject_id,De-identified patient identifier within MIMIC; not linkable to other sources.,string,222,0,64
+hadm_id,Linked hospital admission identifier if present; missing is not dropout.,string,222,50,171
+stay_id,Unique ED stay identifier.,string,222,0,222
+intime,ED entry timestamp with MIMIC de-identification date shifts.,str,222,0,222
+outtime,"ED exit timestamp, not doctor service completion.",str,222,0,222
+gender,Source gender category.,str,222,0,2
+race,Source race category.,str,222,0,12
+arrival_transport,Recorded transport category.,str,222,0,4
+disposition,Source ED departure disposition; preserve explicit categories.,str,222,0,7

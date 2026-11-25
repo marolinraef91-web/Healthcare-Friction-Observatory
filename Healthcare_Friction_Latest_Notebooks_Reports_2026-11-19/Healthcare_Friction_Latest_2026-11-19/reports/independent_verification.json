@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checked_on": "2026-11-19",
+  "cdc_rows_compared_to_raw": 66573,
+  "pcr_intervals_reconciled_to_event_endpoints": 50309,
+  "pcr_raw_document_pairs_spot_checked": 40,
+  "opd_lineage_associations_conserved": 148698,
+  "mimic_original_rows_preserved": 222,
+  "source_count": 4,
+  "synthetic_sources_included": false,
+  "all_six_questions_fully_answerable": false
+}

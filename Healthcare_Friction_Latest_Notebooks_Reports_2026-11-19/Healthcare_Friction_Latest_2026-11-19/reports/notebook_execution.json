@@ -1,0 +1,20 @@
+[
+  {
+    "notebook": "01_real_data_collection_and_exploration.ipynb",
+    "code_cells": 8,
+    "executed_code_cells": 8,
+    "error_outputs": 0,
+    "seconds": 74.9,
+    "execution_method": "fresh local Jupyter kernel via nbclient",
+    "colab_ui_tested": false
+  },
+  {
+    "notebook": "02_real_data_quality_and_coverage.ipynb",
+    "code_cells": 5,
+    "executed_code_cells": 5,
+    "error_outputs": 0,
+    "seconds": 9.74,
+    "execution_method": "fresh local Jupyter kernel via nbclient",
+    "colab_ui_tested": false
+  }
+]

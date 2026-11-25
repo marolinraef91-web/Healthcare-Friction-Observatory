@@ -1,0 +1,173 @@
+{
+  "created": "2024-06-12T14:32:49.184924+00:00",
+  "modified": "2024-06-25T08:44:14.608175+00:00",
+  "id": 11617408,
+  "conceptrecid": "11617407",
+  "doi": "10.5281/zenodo.11617408",
+  "conceptdoi": "10.5281/zenodo.11617407",
+  "doi_url": "https://doi.org/10.5281/zenodo.11617408",
+  "metadata": {
+    "title": "PCR Lab Data",
+    "doi": "10.5281/zenodo.11617408",
+    "publication_date": "2024-06-12",
+    "description": "<p>This dataset comprises an extensive collection of process logs for laboratory SARS-CoV-2 RT-PCR tests between December 2022 and July 2023. The dataset has been created through <a href=\"http://cpee.org/\">https://cpee.org</a> and is utilizing the YAML file format based on the XES standard.</p>\n<p>The dataset follows a hierarchical process structure (see&nbsp;<a href=\"../api/records/11617408/draft/files/processhierarchie.pdf/content\" target=\"_blank\" rel=\"noopener noreferrer\">processhierarchie.pdf</a>).&nbsp;</p>\n<h3>Dataset Contents:</h3>\n<ul>\n<li><a href=\"https://cpee.org/hub/server/Theses.dir/Jan%20Greschner.dir/Lab%20Plain%20Instance.xml\" target=\"_blank\" rel=\"noopener\"><strong>Lab Plain Instance</strong></a>: The plain instance embodies the core mechanism for governing the behavior of the process instances, meaning it acts as the managing process. This initial instance is responsible for supervising subsequent process instances and establishes the framework for administering and coordinating complex processes. The plain instance spawns the following subprocesses: New Well Plate, Delete Well Plate, and Finish Well Plate.</li>\n<li><strong><a href=\"https://cpee.org/hub/server/Theses.dir/Jan%20Greschner.dir/Lab%20Delete%20Well%20Plate.xml\" target=\"_blank\" rel=\"noopener\">Delete Well Plate</a>:</strong> Gets triggered when a well plate is canceled, leading to the termination of the corresponding 96-well plate instance along with all associated sample instances.</li>\n<li><strong><a href=\"https://cpee.org/hub/server/Theses.dir/Jan%20Greschner.dir/Lab%20New%20Well%20Plate.xml\" target=\"_blank\" rel=\"noopener\">New Well Plate</a>:</strong> Generates new instances of 96-well plates.</li>\n<li><strong><a href=\"https://cpee.org/hub/server/Theses.dir/Jan%20Greschner.dir/Lab%20Finish%20Well%20Plate.xml\" target=\"_blank\" rel=\"noopener\">Finish Well Plate</a>:</strong> Dispatches a message event to the corresponding 96-well plate instance upon completion of pipetting.</li>\n<li><strong><a href=\"https://cpee.org/hub/server/Theses.dir/Jan%20Greschner.dir/96-Well%20Plate%20Flow.xml\" target=\"_blank\" rel=\"noopener\">96-Well Plate</a>:</strong> Represents the physical well plate and is responsible for initiating the sample flow subprocess for each contained sample.</li>\n<li><a href=\"https://cpee.org/hub/server/Theses.dir/Jan%20Greschner.dir/Sample%20Flow.xml\" target=\"_blank\" rel=\"noopener\"><strong>Sample Flow</strong></a>: Individual sample records, each tagged with unique identifiers, linked to specific wellplates.</li>\n</ul>\n<p>The index.txt provides an overview of the hierarchically organized process instances by including unique identifiers of lab instances, well plates, and samples.</p>\n<p>The dataset has been anonymized so that no conclusions about specific samples or persons (subjects, lab workers) can be derived. The CT values have been shifted and rounded, so that values slightly differ, still pointing at the result, but cannot be correlated to real results.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Greschner, Jan Andr\u00e9",
+        "affiliation": null
+      }
+    ],
+    "keywords": [
+      "PCR",
+      "Process Logs",
+      "Lab Automation",
+      "SARS-COV-2"
+    ],
+    "dates": [
+      {
+        "type": "collected",
+        "description": "From"
+      },
+      {
+        "type": "collected",
+        "description": "To"
+      }
+    ],
+    "version": "1.0",
+    "language": "eng",
+    "custom": {
+      "code:codeRepository": "https://github.com/greschner/cpee-worklist",
+      "code:programmingLanguage": [
+        {
+          "id": "python",
+          "title": {
+            "en": "Python"
+          }
+        }
+      ],
+      "code:developmentStatus": {
+        "id": "concept",
+        "title": {
+          "en": "Concept"
+        }
+      }
+    },
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "communities": [
+      {
+        "id": "iopt"
+      },
+      {
+        "id": "processdata"
+      },
+      {
+        "id": "processmining"
+      },
+      {
+        "id": "processlogs"
+      }
+    ],
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "11617407"
+          }
+        }
+      ]
+    }
+  },
+  "title": "PCR Lab Data",
+  "links": {
+    "self": "https://zenodo.org/api/records/11617408",
+    "self_html": "https://zenodo.org/records/11617408",
+    "preview_html": "https://zenodo.org/records/11617408?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.11617408",
+    "self_doi": "https://doi.org/10.5281/zenodo.11617408",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11617408",
+    "reserve_doi": "https://zenodo.org/api/records/11617408/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/11617407",
+    "parent_html": "https://zenodo.org/records/11617407",
+    "parent_doi": "https://doi.org/10.5281/zenodo.11617407",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11617407",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:11617408/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:11617408/sequence/default",
+    "files": "https://zenodo.org/api/records/11617408/files",
+    "media_files": "https://zenodo.org/api/records/11617408/media-files",
+    "thumbnails": {
+      "10": "https://zenodo.org/api/iiif/record:11617408:processhierarchy.pdf/full/%5E10,/0/default.jpg",
+      "50": "https://zenodo.org/api/iiif/record:11617408:processhierarchy.pdf/full/%5E50,/0/default.jpg",
+      "100": "https://zenodo.org/api/iiif/record:11617408:processhierarchy.pdf/full/%5E100,/0/default.jpg",
+      "250": "https://zenodo.org/api/iiif/record:11617408:processhierarchy.pdf/full/%5E250,/0/default.jpg",
+      "750": "https://zenodo.org/api/iiif/record:11617408:processhierarchy.pdf/full/%5E750,/0/default.jpg",
+      "1200": "https://zenodo.org/api/iiif/record:11617408:processhierarchy.pdf/full/%5E1200,/0/default.jpg"
+    },
+    "latest": "https://zenodo.org/api/records/11617408/versions/latest",
+    "latest_html": "https://zenodo.org/records/11617408/latest",
+    "versions": "https://zenodo.org/api/records/11617408/versions",
+    "draft": "https://zenodo.org/api/records/11617408/draft",
+    "access_links": "https://zenodo.org/api/records/11617408/access/links",
+    "access_grants": "https://zenodo.org/api/records/11617408/access/grants",
+    "access_users": "https://zenodo.org/api/records/11617408/access/users",
+    "access_request": "https://zenodo.org/api/records/11617408/access/request",
+    "access": "https://zenodo.org/api/records/11617408/access",
+    "communities": "https://zenodo.org/api/records/11617408/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/11617408/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/11617408/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/11617408/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/11617408/quota-increase",
+    "requests": "https://zenodo.org/api/records/11617408/requests"
+  },
+  "updated": "2024-06-25T08:44:14.608175+00:00",
+  "recid": "11617408",
+  "revision": 8,
+  "files": [
+    {
+      "id": "330d7d8c-792f-4a49-b463-b27410d06d04",
+      "key": "PCR_Lab_Data.zip",
+      "size": 31785077,
+      "checksum": "md5:ef6cba2876c15797f5540843ce96aea8",
+      "links": {
+        "self": "https://zenodo.org/api/records/11617408/files/PCR_Lab_Data.zip/content"
+      }
+    },
+    {
+      "id": "9a2efd59-46be-4f0e-80b8-7f73342472b5",
+      "key": "processhierarchy.pdf",
+      "size": 28951,
+      "checksum": "md5:c48522305d46a4686583c20528790894",
+      "links": {
+        "self": "https://zenodo.org/api/records/11617408/files/processhierarchy.pdf/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "1124202"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 176,
+    "unique_downloads": 156,
+    "views": 307,
+    "unique_views": 280,
+    "version_downloads": 176,
+    "version_unique_downloads": 156,
+    "version_unique_views": 280,
+    "version_views": 307
+  },
+  "state": "done",
+  "submitted": true
+}

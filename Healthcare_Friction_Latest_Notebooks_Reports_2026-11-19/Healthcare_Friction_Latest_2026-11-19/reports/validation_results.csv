@@ -1,0 +1,173 @@
+source,rule,severity,affected,status
+2019,ADMITHOS_outside_binary_codes,error,0,PASS
+2019,DIEDED_outside_binary_codes,error,0,PASS
+2019,DOA_outside_binary_codes,error,0,PASS
+2019,LBTC_outside_binary_codes,error,0,PASS
+2019,LEFTAMA_outside_binary_codes,error,0,PASS
+2019,LOV_unexpected_negative_code,error,0,PASS
+2019,LWBS_outside_binary_codes,error,0,PASS
+2019,NODISP_outside_binary_codes,error,0,PASS
+2019,NOFU_outside_binary_codes,error,0,PASS
+2019,OBSDIS_outside_binary_codes,error,0,PASS
+2019,OBSHOS_outside_binary_codes,error,0,PASS
+2019,OTHDISP_outside_binary_codes,error,0,PASS
+2019,RETREFFU_outside_binary_codes,error,0,PASS
+2019,RETRNED_outside_binary_codes,error,0,PASS
+2019,TRANNH_outside_binary_codes,error,0,PASS
+2019,TRANOTH_outside_binary_codes,error,0,PASS
+2019,TRANPSYC_outside_binary_codes,error,0,PASS
+2019,WAITTIME_unexpected_negative_code,error,0,PASS
+2019,departure_flag_overlap,flag,15,REVIEW
+2019,disposition_conflict,flag,0,PASS
+2019,duplicate_visit_key,error,0,PASS
+2019,invalid_visit_weight,error,0,PASS
+2019,missing_required_variables,error,0,PASS
+2019,missing_visit_key_component,error,0,PASS
+2019,wait_blank_minus9,flag,2648,REVIEW
+2019,wait_exceeds_visit,flag,0,PASS
+2019,wait_not_applicable_minus7,flag,464,REVIEW
+2019,zip_crc_error,error,0,PASS
+2020,ADMITHOS_outside_binary_codes,error,0,PASS
+2020,DIEDED_outside_binary_codes,error,0,PASS
+2020,DOA_outside_binary_codes,error,0,PASS
+2020,LBTC_outside_binary_codes,error,0,PASS
+2020,LEFTAMA_outside_binary_codes,error,0,PASS
+2020,LOV_unexpected_negative_code,error,0,PASS
+2020,LWBS_outside_binary_codes,error,0,PASS
+2020,NODISP_outside_binary_codes,error,0,PASS
+2020,NOFU_outside_binary_codes,error,0,PASS
+2020,OBSDIS_outside_binary_codes,error,0,PASS
+2020,OBSHOS_outside_binary_codes,error,0,PASS
+2020,OTHDISP_outside_binary_codes,error,0,PASS
+2020,RETREFFU_outside_binary_codes,error,0,PASS
+2020,RETRNED_outside_binary_codes,error,0,PASS
+2020,TRANNH_outside_binary_codes,error,0,PASS
+2020,TRANOTH_outside_binary_codes,error,0,PASS
+2020,TRANPSYC_outside_binary_codes,error,0,PASS
+2020,WAITTIME_unexpected_negative_code,error,0,PASS
+2020,departure_flag_overlap,flag,24,REVIEW
+2020,disposition_conflict,flag,0,PASS
+2020,duplicate_visit_key,error,0,PASS
+2020,invalid_visit_weight,error,0,PASS
+2020,missing_required_variables,error,0,PASS
+2020,missing_visit_key_component,error,0,PASS
+2020,wait_blank_minus9,flag,1528,REVIEW
+2020,wait_exceeds_visit,flag,0,PASS
+2020,wait_not_applicable_minus7,flag,358,REVIEW
+2020,zip_crc_error,error,0,PASS
+2021,ADMITHOS_outside_binary_codes,error,0,PASS
+2021,DIEDED_outside_binary_codes,error,0,PASS
+2021,DOA_outside_binary_codes,error,0,PASS
+2021,LBTC_outside_binary_codes,error,0,PASS
+2021,LEFTAMA_outside_binary_codes,error,0,PASS
+2021,LOV_unexpected_negative_code,error,0,PASS
+2021,LWBS_outside_binary_codes,error,0,PASS
+2021,NODISP_outside_binary_codes,error,0,PASS
+2021,NOFU_outside_binary_codes,error,0,PASS
+2021,OBSDIS_outside_binary_codes,error,0,PASS
+2021,OBSHOS_outside_binary_codes,error,0,PASS
+2021,OTHDISP_outside_binary_codes,error,0,PASS
+2021,RETREFFU_outside_binary_codes,error,0,PASS
+2021,RETRNED_outside_binary_codes,error,0,PASS
+2021,TRANNH_outside_binary_codes,error,0,PASS
+2021,TRANOTH_outside_binary_codes,error,0,PASS
+2021,TRANPSYC_outside_binary_codes,error,0,PASS
+2021,WAITTIME_unexpected_negative_code,error,0,PASS
+2021,departure_flag_overlap,flag,22,REVIEW
+2021,disposition_conflict,flag,0,PASS
+2021,duplicate_visit_key,error,0,PASS
+2021,invalid_visit_weight,error,0,PASS
+2021,missing_required_variables,error,0,PASS
+2021,missing_visit_key_component,error,0,PASS
+2021,wait_blank_minus9,flag,1887,REVIEW
+2021,wait_exceeds_visit,flag,0,PASS
+2021,wait_not_applicable_minus7,flag,450,REVIEW
+2021,zip_crc_error,error,0,PASS
+2022,ADMITHOS_outside_binary_codes,error,0,PASS
+2022,DIEDED_outside_binary_codes,error,0,PASS
+2022,DOA_outside_binary_codes,error,0,PASS
+2022,LBTC_outside_binary_codes,error,0,PASS
+2022,LEFTAMA_outside_binary_codes,error,0,PASS
+2022,LOV_unexpected_negative_code,error,0,PASS
+2022,LWBS_outside_binary_codes,error,0,PASS
+2022,NODISP_outside_binary_codes,error,0,PASS
+2022,NOFU_outside_binary_codes,error,0,PASS
+2022,OBSDIS_outside_binary_codes,error,0,PASS
+2022,OBSHOS_outside_binary_codes,error,0,PASS
+2022,OTHDISP_outside_binary_codes,error,0,PASS
+2022,RETREFFU_outside_binary_codes,error,0,PASS
+2022,RETRNED_outside_binary_codes,error,0,PASS
+2022,TRANNH_outside_binary_codes,error,0,PASS
+2022,TRANOTH_outside_binary_codes,error,0,PASS
+2022,TRANPSYC_outside_binary_codes,error,0,PASS
+2022,WAITTIME_unexpected_negative_code,error,0,PASS
+2022,departure_flag_overlap,flag,28,REVIEW
+2022,disposition_conflict,flag,0,PASS
+2022,duplicate_visit_key,error,0,PASS
+2022,invalid_visit_weight,error,0,PASS
+2022,missing_required_variables,error,0,PASS
+2022,missing_visit_key_component,error,0,PASS
+2022,wait_blank_minus9,flag,2173,REVIEW
+2022,wait_exceeds_visit,flag,0,PASS
+2022,wait_not_applicable_minus7,flag,580,REVIEW
+2022,zip_crc_error,error,0,PASS
+mimic_demo,duplicate_stay_id,error,0,PASS
+mimic_demo,exact_duplicate_rows,error,0,PASS
+mimic_demo,invalid_entry_exit_timestamp,error,0,PASS
+mimic_demo,missing_expected_fields,error,0,PASS
+mimic_demo,missing_hospital_admission_link,flag,50,REVIEW
+mimic_demo,missing_stay_or_patient_id,error,0,PASS
+mimic_demo,negative_ed_stay,error,0,PASS
+opd,appointment: natural_id_multiple_payloads,flag,0,PASS
+opd,appointment: natural_id_multiple_visits,flag,0,PASS
+opd,appointment_id: required_missing,data_error,0,PASS
+opd,appointment_multiple_patients,data_error,0,PASS
+opd,appointment_start_datetime: parse,data_error,0,PASS
+opd,appointment_start_datetime: required_missing,data_error,0,PASS
+opd,duplicate_business_row_excluding_record_no,flag,4,REVIEW
+opd,duplicate_prepared_event_key,error,0,PASS
+opd,exact_duplicate_rows,flag,0,PASS
+opd,imaging: end_before_start,data_error,0,PASS
+opd,imaging: natural_id_multiple_payloads,flag,0,PASS
+opd,imaging: natural_id_multiple_visits,flag,60,REVIEW
+opd,imaging: start_before_appointment,flag,295,REVIEW
+opd,imaging_end_datetime: parse,data_error,0,PASS
+opd,imaging_start_datetime: parse,data_error,0,PASS
+opd,lab: end_before_start,data_error,0,PASS
+opd,lab: natural_id_multiple_payloads,flag,630,REVIEW
+opd,lab: natural_id_multiple_visits,flag,606,REVIEW
+opd,lab: start_before_appointment,flag,457,REVIEW
+opd,lab_end_datetime: parse,data_error,4702,REVIEW
+opd,lab_start_datetime: parse,data_error,0,PASS
+opd,patient_id: required_missing,data_error,0,PASS
+opd,pharmacy: end_before_start,data_error,0,PASS
+opd,pharmacy: natural_id_multiple_payloads,flag,36,REVIEW
+opd,pharmacy: natural_id_multiple_visits,flag,0,PASS
+opd,pharmacy: start_before_appointment,flag,0,PASS
+opd,pharmacy_end_datetime: parse,data_error,0,PASS
+opd,pharmacy_start_datetime: parse,data_error,0,PASS
+opd,prescription: end_before_start,data_error,52,REVIEW
+opd,prescription: natural_id_multiple_payloads,flag,0,PASS
+opd,prescription: natural_id_multiple_visits,flag,0,PASS
+opd,prescription: start_before_appointment,flag,5,REVIEW
+opd,prescription_end_datetime: parse,data_error,0,PASS
+opd,prescription_order_id: required_missing,data_error,0,PASS
+opd,prescription_start_datetime: parse,data_error,0,PASS
+opd,record_no: required_missing,data_error,0,PASS
+opd,record_no_duplicate,data_error,0,PASS
+pcr,activity_instances_without_unique_start_complete_pair,flag,33481,REVIEW
+pcr,duplicate_event_key,error,0,PASS
+pcr,duplicate_hierarchy_uuid,error,0,PASS
+pcr,duplicate_operational_payload,flag,197,REVIEW
+pcr,duplicate_trace_uuid,error,0,PASS
+pcr,event_instance_mismatch,error,0,PASS
+pcr,index_without_trace,flag,0,PASS
+pcr,invalid_paired_duration,flag,0,PASS
+pcr,lifecycle_rows_without_activity_instance,flag,13344,REVIEW
+pcr,missing_log_header,error,0,PASS
+pcr,out_of_timestamp_order_adjacent,flag,50264,REVIEW
+pcr,publisher_md5_mismatch,error,0,PASS
+pcr,trace_uuid_filename_mismatch,error,0,PASS
+pcr,trace_without_index,flag,0,PASS
+pcr,unparseable_event_timestamp,flag,0,PASS
+pcr,zip_crc_error,error,0,PASS

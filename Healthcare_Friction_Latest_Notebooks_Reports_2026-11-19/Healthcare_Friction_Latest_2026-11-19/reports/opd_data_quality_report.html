@@ -1,0 +1,381 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthcare Friction quality report</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#203344;max-width:1180px;margin:40px auto;padding:0 24px}h1{font-size:29px}h2{color:#086972;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}th,td{padding:9px;border:1px solid #ced8df;text-align:left;vertical-align:top}th{background:#edf4f6}code{overflow-wrap:anywhere;background:#f0f3f5}a{color:#075ba1}@media print{body{font-size:11px}table{font-size:9px}tr{break-inside:avoid}}</style></head><body><h1>HospitalOPD quality report</h1>
+<p>Snapshot: 2026-11-19. The publisher describes these as anonymized observational outpatient records; this project has not independently verified the originating hospital or exact operational meaning of every timestamp.</p>
+<p>62,422 source rows contain 39,442 patient IDs and 49,912 appointments. Stage extraction produces 123,976 source record variants and 148,698 raw-row/stage associations. Variants are not automatically independent services.</p>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>source_rows</th>
+<th>natural_ids</th>
+<th>record_variants</th>
+<th>ids_linked_to_multiple_visits</th>
+<th>ids_with_multiple_payloads</th>
+<th>eligible_nonnegative_intervals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>appointment</td>
+<td>62422</td>
+<td>49912</td>
+<td>49912</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>prescription</td>
+<td>62422</td>
+<td>50568</td>
+<td>50568</td>
+<td>0</td>
+<td>0</td>
+<td>50501</td>
+</tr>
+<tr>
+<td>lab</td>
+<td>18029</td>
+<td>17083</td>
+<td>17838</td>
+<td>606</td>
+<td>630</td>
+<td>12156</td>
+</tr>
+<tr>
+<td>imaging</td>
+<td>5523</td>
+<td>5360</td>
+<td>5360</td>
+<td>60</td>
+<td>0</td>
+<td>5026</td>
+</tr>
+<tr>
+<td>pharmacy</td>
+<td>302</td>
+<td>262</td>
+<td>298</td>
+<td>0</td>
+<td>36</td>
+<td>226</td>
+</tr>
+</tbody>
+</table>
+<p>Known malformed timestamps, negative intervals and reused service IDs are retained and flagged. Ambiguous service-to-visit links have null case_key in prepared events; all original associations remain in lineage. Multiple payload variants and intervals preceding appointment anchors are excluded from default interval summaries. No timestamps were swapped or imputed.</p>
+<table>
+<thead>
+<tr>
+<th>stage</th>
+<th>recorded_appointments</th>
+<th>all_appointments</th>
+<th>recorded_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>appointment</td>
+<td>49912</td>
+<td>49912</td>
+<td>100.000</td>
+</tr>
+<tr>
+<td>prescription</td>
+<td>49912</td>
+<td>49912</td>
+<td>100.000</td>
+</tr>
+<tr>
+<td>lab</td>
+<td>6370</td>
+<td>49912</td>
+<td>12.762</td>
+</tr>
+<tr>
+<td>imaging</td>
+<td>5323</td>
+<td>49912</td>
+<td>10.665</td>
+</tr>
+<tr>
+<td>pharmacy</td>
+<td>108</td>
+<td>49912</td>
+<td>0.216</td>
+</tr>
+</tbody>
+</table>
+<p>Recorded service coverage is not an eligibility-based completion funnel. Sparse pharmacy records cannot establish dropout. Appointment and prescription timestamps do not establish actual physical arrival or first doctor contact. Raw field definitions, missingness and invalid timestamp counts are in opd_raw_dictionary_and_profile.csv.</p>
+<p><a href="https://data.mendeley.com/datasets/j2hd2239dr/1">HospitalOPD v1</a>.</p>
+<h2>Fresh validation checks</h2>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>rule</th>
+<th>severity</th>
+<th>affected</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>opd</td>
+<td>appointment: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>appointment: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>appointment_id: required_missing</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>appointment_multiple_patients</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>appointment_start_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>appointment_start_datetime: required_missing</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>duplicate_business_row_excluding_record_no</td>
+<td>flag</td>
+<td>4</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>duplicate_prepared_event_key</td>
+<td>error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>exact_duplicate_rows</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging: end_before_start</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>60</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging: start_before_appointment</td>
+<td>flag</td>
+<td>295</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging_end_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging_start_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: end_before_start</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>630</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>606</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: start_before_appointment</td>
+<td>flag</td>
+<td>457</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab_end_datetime: parse</td>
+<td>data_error</td>
+<td>4702</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab_start_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>patient_id: required_missing</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy: end_before_start</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>36</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy: start_before_appointment</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy_end_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy_start_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription: end_before_start</td>
+<td>data_error</td>
+<td>52</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription: start_before_appointment</td>
+<td>flag</td>
+<td>5</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription_end_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription_order_id: required_missing</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription_start_datetime: parse</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>record_no: required_missing</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>record_no_duplicate</td>
+<td>data_error</td>
+<td>0</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table></body></html>

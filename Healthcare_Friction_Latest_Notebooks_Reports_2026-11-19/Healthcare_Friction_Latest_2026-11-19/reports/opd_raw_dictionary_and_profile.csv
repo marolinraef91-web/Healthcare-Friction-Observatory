@@ -1,0 +1,26 @@
+field,definition,dtype,rows,missing,unique,invalid_nonempty
+record_no,Source row identifier; not a patient or visit key.,string,62422,0,62422,0
+patient_id,Anonymized patient identifier within HospitalOPD only.,string,62422,0,39442,0
+Unnamed: 2,Empty source header/column artifact; remove only from prepared copies.,string,62422,62422,0,0
+appointment_id,Appointment identifier; repeats across source rows and is the candidate OPD visit key.,string,62422,0,49912,0
+appointment_start_datetime,Recorded appointment start; physical arrival is not established.,datetime64[us],62422,0,43305,0
+prescription_doctor_id,Source clinician/account ID attached to the prescription record; not a roster or capacity.,string,62422,0,98,0
+prescription_doctor_name,"Source clinician/account label, including administrative labels. Excluded from prepared tables.",string,62422,0,98,0
+prescription_order_id,"Prescription-order identifier. A consultation proxy, not a guaranteed service-start event.",string,62422,0,50568,0
+prescription_start_datetime,Recorded prescription start timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,12,43384,0
+prescription_end_datetime,Recorded prescription end timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,1,43261,0
+lab_id,Source lab identifier. Multiple variants and appointment associations occur; global visit linkage is not guaranteed.,string,62422,44393,17083,0
+lab_name,Source laboratory service/test label.,string,62422,44393,119,0
+lab_start_datetime,Recorded lab start timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,44393,6414,0
+lab_end_datetime,Recorded lab end timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,44393,11719,4702
+imaging_request_id,Source imaging request identifier; some IDs link to multiple appointments.,string,62422,56899,5360,0
+imaging_result_id,Source imaging result identifier.,string,62422,56899,5360,0
+imaging_name,Source imaging service label.,string,62422,56899,37,0
+imaging_start_datetime,Recorded imaging start timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,56899,5270,0
+imaging_end_datetime,Recorded imaging end timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,56909,5271,0
+pharmacy_sale_line_id,Source pharmacy sale-line identifier; some IDs have multiple record variants.,string,62422,62120,262,0
+medicine_name,Source medication/item label. Not used to infer disease.,string,62422,62120,154,0
+pharmacy_start_datetime,Recorded pharmacy start timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,62120,112,0
+pharmacy_end_datetime,Recorded pharmacy end timestamp. Workflow meaning is not independently verified; lab end includes malformed time fragments.,datetime64[us],62422,62120,118,0
+flow_code,Source row-level pathway category. Not a documented intended treatment plan.,string,62422,0,7,0
+flow_name,Text for the recorded row-level pathway; a visit can have multiple row variants.,string,62422,0,7,0

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthcare Friction quality report</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#203344;max-width:1180px;margin:40px auto;padding:0 24px}h1{font-size:29px}h2{color:#086972;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}th,td{padding:9px;border:1px solid #ced8df;text-align:left;vertical-align:top}th{background:#edf4f6}code{overflow-wrap:anywhere;background:#f0f3f5}a{color:#075ba1}@media print{body{font-size:11px}table{font-size:9px}tr{break-inside:avoid}}</style></head><body><h1>Current data dictionaries</h1>
+<p>Snapshot: 2026-11-19. All included analysis uses four observed sources. The full MIMIC dataset is unavailable; only the verified demo is included. No synthetic records are included.</p>
+<ul>
+<li><code>prepared_data_dictionary_and_profile.csv</code>: every prepared field, dtype, missing count, cardinality and definition.</li>
+<li><code>nhamcs_raw_dictionary.csv</code> and <code>nhamcs_raw_profile.csv</code>: all raw columns for each CDC year; official category labels and PDFs are under data/metadata and data/raw.</li>
+<li><code>opd_raw_dictionary_and_profile.csv</code>: raw OPD field definitions, missingness and parsing problems.</li>
+<li><code>mimic_raw_dictionary_and_profile.csv</code>: all nine original MIMIC demo columns.</li>
+<li><code>pcr_raw_field_presence.csv</code>: raw YAML event-field inventory. The source archive preserves nested descriptions and payloads. Process UUID, activity UUID, lifecycle and timestamp are the pairing fields; index.txt defines the process hierarchy.</li>
+</ul>
+<p>Identifiers are source-local. Preserve original null/sentinel meanings. A missing optional stage is not dropout. Compare durations only within compatible populations and metric definitions. Gzip CSV tables overlap in underlying information; their row counts cannot be added as a patient total.</p></body></html>
