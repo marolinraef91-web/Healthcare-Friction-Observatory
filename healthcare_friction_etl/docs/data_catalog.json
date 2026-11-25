@@ -1,0 +1,1825 @@
+{
+  "raw": {
+    "mimic_demo_visits": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 222,
+      "size_bytes": 8656,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "subject_id",
+          "type": "int64"
+        },
+        {
+          "name": "hadm_id",
+          "type": "float64"
+        },
+        {
+          "name": "stay_id",
+          "type": "int64"
+        },
+        {
+          "name": "intime",
+          "type": "str"
+        },
+        {
+          "name": "outtime",
+          "type": "str"
+        },
+        {
+          "name": "gender",
+          "type": "str"
+        },
+        {
+          "name": "race",
+          "type": "str"
+        },
+        {
+          "name": "arrival_transport",
+          "type": "str"
+        },
+        {
+          "name": "disposition",
+          "type": "str"
+        },
+        {
+          "name": "source_system",
+          "type": "str"
+        },
+        {
+          "name": "source_nature",
+          "type": "str"
+        },
+        {
+          "name": "case_key",
+          "type": "str"
+        },
+        {
+          "name": "patient_key",
+          "type": "str"
+        },
+        {
+          "name": "total_ed_stay_minutes",
+          "type": "float64"
+        },
+        {
+          "name": "early_departure_recorded",
+          "type": "bool"
+        },
+        {
+          "name": "metric_semantics",
+          "type": "str"
+        }
+      ]
+    },
+    "nhamcs_visits": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 66573,
+      "size_bytes": 1498239,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "survey_year",
+          "type": "int64"
+        },
+        {
+          "name": "VMONTH",
+          "type": "int64"
+        },
+        {
+          "name": "VDAYR",
+          "type": "int64"
+        },
+        {
+          "name": "ARRTIME",
+          "type": "int64"
+        },
+        {
+          "name": "WAITTIME",
+          "type": "int64"
+        },
+        {
+          "name": "LOV",
+          "type": "int64"
+        },
+        {
+          "name": "AGE",
+          "type": "int64"
+        },
+        {
+          "name": "SEX",
+          "type": "int64"
+        },
+        {
+          "name": "IMMEDR",
+          "type": "int64"
+        },
+        {
+          "name": "ATTPHYS",
+          "type": "int64"
+        },
+        {
+          "name": "NURSEPR",
+          "type": "int64"
+        },
+        {
+          "name": "PHYSASST",
+          "type": "int64"
+        },
+        {
+          "name": "PATWT",
+          "type": "float64"
+        },
+        {
+          "name": "CSTRATM",
+          "type": "int64"
+        },
+        {
+          "name": "CPSUM",
+          "type": "int64"
+        },
+        {
+          "name": "PATCODE",
+          "type": "int64"
+        },
+        {
+          "name": "HOSPCODE",
+          "type": "int64"
+        },
+        {
+          "name": "NODISP",
+          "type": "int64"
+        },
+        {
+          "name": "LWBS",
+          "type": "int64"
+        },
+        {
+          "name": "LBTC",
+          "type": "int64"
+        },
+        {
+          "name": "LEFTAMA",
+          "type": "int64"
+        },
+        {
+          "name": "NOFU",
+          "type": "int64"
+        },
+        {
+          "name": "RETRNED",
+          "type": "int64"
+        },
+        {
+          "name": "RETREFFU",
+          "type": "int64"
+        },
+        {
+          "name": "DOA",
+          "type": "int64"
+        },
+        {
+          "name": "DIEDED",
+          "type": "int64"
+        },
+        {
+          "name": "TRANNH",
+          "type": "int64"
+        },
+        {
+          "name": "TRANPSYC",
+          "type": "int64"
+        },
+        {
+          "name": "TRANOTH",
+          "type": "int64"
+        },
+        {
+          "name": "ADMITHOS",
+          "type": "int64"
+        },
+        {
+          "name": "OBSHOS",
+          "type": "int64"
+        },
+        {
+          "name": "OBSDIS",
+          "type": "int64"
+        },
+        {
+          "name": "OTHDISP",
+          "type": "int64"
+        },
+        {
+          "name": "source_system",
+          "type": "str"
+        },
+        {
+          "name": "source_nature",
+          "type": "str"
+        },
+        {
+          "name": "case_key",
+          "type": "str"
+        },
+        {
+          "name": "wait_minutes_reported",
+          "type": "float64"
+        },
+        {
+          "name": "visit_minutes_reported",
+          "type": "float64"
+        },
+        {
+          "name": "wait_exceeds_visit",
+          "type": "bool"
+        },
+        {
+          "name": "wait_eligible",
+          "type": "bool"
+        },
+        {
+          "name": "wait_minutes_eligible",
+          "type": "float64"
+        },
+        {
+          "name": "any_early_departure_recorded",
+          "type": "bool"
+        },
+        {
+          "name": "departure_flag_overlap",
+          "type": "bool"
+        },
+        {
+          "name": "disposition_conflict",
+          "type": "bool"
+        },
+        {
+          "name": "outcome_status",
+          "type": "str"
+        }
+      ]
+    },
+    "opd_event_lineage": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 148698,
+      "size_bytes": 3300106,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "event_key",
+          "type": "str"
+        },
+        {
+          "name": "case_key",
+          "type": "str"
+        },
+        {
+          "name": "source_row",
+          "type": "int64"
+        },
+        {
+          "name": "source_activity",
+          "type": "str"
+        },
+        {
+          "name": "source_natural_id",
+          "type": "int64"
+        }
+      ]
+    },
+    "opd_events": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 123976,
+      "size_bytes": 5361664,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "source_system",
+          "type": "str"
+        },
+        {
+          "name": "source_nature",
+          "type": "str"
+        },
+        {
+          "name": "event_key",
+          "type": "str"
+        },
+        {
+          "name": "case_key",
+          "type": "str"
+        },
+        {
+          "name": "patient_key",
+          "type": "str"
+        },
+        {
+          "name": "activity",
+          "type": "str"
+        },
+        {
+          "name": "source_natural_id",
+          "type": "int64"
+        },
+        {
+          "name": "source_row",
+          "type": "int64"
+        },
+        {
+          "name": "start_raw",
+          "type": "str"
+        },
+        {
+          "name": "end_raw",
+          "type": "str"
+        },
+        {
+          "name": "start_time",
+          "type": "str"
+        },
+        {
+          "name": "end_time",
+          "type": "str"
+        },
+        {
+          "name": "clock_basis",
+          "type": "str"
+        },
+        {
+          "name": "elapsed_minutes",
+          "type": "float64"
+        },
+        {
+          "name": "duration_valid",
+          "type": "bool"
+        },
+        {
+          "name": "ambiguous_visit_link",
+          "type": "bool"
+        },
+        {
+          "name": "multiple_payload_variants",
+          "type": "bool"
+        },
+        {
+          "name": "precedes_linked_appointment",
+          "type": "bool"
+        },
+        {
+          "name": "eligible_interval_summary",
+          "type": "bool"
+        },
+        {
+          "name": "resource_key",
+          "type": "str"
+        },
+        {
+          "name": "source_label",
+          "type": "str"
+        },
+        {
+          "name": "metric_semantics",
+          "type": "str"
+        }
+      ]
+    },
+    "opd_visits": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 49912,
+      "size_bytes": 768056,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "appointment_id",
+          "type": "int64"
+        },
+        {
+          "name": "patient_id",
+          "type": "int64"
+        },
+        {
+          "name": "appointment_start_datetime",
+          "type": "str"
+        },
+        {
+          "name": "case_key",
+          "type": "str"
+        },
+        {
+          "name": "patient_key",
+          "type": "str"
+        },
+        {
+          "name": "source_system",
+          "type": "str"
+        },
+        {
+          "name": "recorded_flow_codes",
+          "type": "str"
+        }
+      ]
+    },
+    "pcr_activity_intervals": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 50309,
+      "size_bytes": 2755810,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "process_key",
+          "type": "str"
+        },
+        {
+          "name": "activity_instance",
+          "type": "str"
+        },
+        {
+          "name": "start_event_key",
+          "type": "str"
+        },
+        {
+          "name": "activity",
+          "type": "str"
+        },
+        {
+          "name": "start_time",
+          "type": "str"
+        },
+        {
+          "name": "end_event_key",
+          "type": "str"
+        },
+        {
+          "name": "end_activity",
+          "type": "str"
+        },
+        {
+          "name": "end_time",
+          "type": "str"
+        },
+        {
+          "name": "elapsed_minutes",
+          "type": "float64"
+        },
+        {
+          "name": "duration_valid",
+          "type": "bool"
+        },
+        {
+          "name": "explicit_wait_activity",
+          "type": "bool"
+        },
+        {
+          "name": "metric_semantics",
+          "type": "str"
+        },
+        {
+          "name": "process_kind",
+          "type": "str"
+        },
+        {
+          "name": "parent_process_key",
+          "type": "str"
+        }
+      ]
+    },
+    "pcr_events": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 317905,
+      "size_bytes": 7206870,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "event_key",
+          "type": "str"
+        },
+        {
+          "name": "process_key",
+          "type": "str"
+        },
+        {
+          "name": "source_document",
+          "type": "int64"
+        },
+        {
+          "name": "activity",
+          "type": "str"
+        },
+        {
+          "name": "activity_id",
+          "type": "str"
+        },
+        {
+          "name": "activity_instance",
+          "type": "str"
+        },
+        {
+          "name": "lifecycle",
+          "type": "str"
+        },
+        {
+          "name": "engine_transition",
+          "type": "str"
+        },
+        {
+          "name": "process_state",
+          "type": "str"
+        },
+        {
+          "name": "timestamp_raw",
+          "type": "str"
+        },
+        {
+          "name": "instance_consistent",
+          "type": "bool"
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "str"
+        }
+      ]
+    },
+    "pcr_processes": {
+      "format": "csv.gz",
+      "files": 1,
+      "rows": 6339,
+      "size_bytes": 592840,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "process_key",
+          "type": "str"
+        },
+        {
+          "name": "process_uuid",
+          "type": "str"
+        },
+        {
+          "name": "trace_name",
+          "type": "str"
+        },
+        {
+          "name": "trace_instance",
+          "type": "int64"
+        },
+        {
+          "name": "source_file",
+          "type": "str"
+        },
+        {
+          "name": "parent_process_key",
+          "type": "str"
+        },
+        {
+          "name": "process_kind",
+          "type": "str"
+        },
+        {
+          "name": "index_name",
+          "type": "str"
+        },
+        {
+          "name": "index_instance_id",
+          "type": "int64"
+        },
+        {
+          "name": "index_line",
+          "type": "int64"
+        },
+        {
+          "name": "last_recorded_engine_state",
+          "type": "str"
+        },
+        {
+          "name": "first_event_utc",
+          "type": "str"
+        },
+        {
+          "name": "last_event_utc",
+          "type": "str"
+        }
+      ]
+    }
+  },
+  "processed": {
+    "mimic": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 222,
+      "size_bytes": 21841,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "patient_key",
+          "type": "large_string"
+        },
+        {
+          "name": "subject_id",
+          "type": "int64"
+        },
+        {
+          "name": "stay_id",
+          "type": "int64"
+        },
+        {
+          "name": "hadm_id",
+          "type": "int64"
+        },
+        {
+          "name": "has_hospital_admission_link",
+          "type": "bool"
+        },
+        {
+          "name": "entry_time",
+          "type": "timestamp[us]"
+        },
+        {
+          "name": "exit_time",
+          "type": "timestamp[us]"
+        },
+        {
+          "name": "ed_stay_minutes",
+          "type": "double"
+        },
+        {
+          "name": "gender",
+          "type": "large_string"
+        },
+        {
+          "name": "race",
+          "type": "large_string"
+        },
+        {
+          "name": "arrival_transport",
+          "type": "large_string"
+        },
+        {
+          "name": "disposition",
+          "type": "large_string"
+        },
+        {
+          "name": "disposition_code",
+          "type": "large_string"
+        },
+        {
+          "name": "early_departure",
+          "type": "bool"
+        }
+      ]
+    },
+    "nhamcs": {
+      "format": "parquet",
+      "files": 4,
+      "rows": 66573,
+      "size_bytes": 1242914,
+      "partition_columns": [
+        "survey_year"
+      ],
+      "columns": [
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "hospital_code",
+          "type": "int32"
+        },
+        {
+          "name": "patient_code",
+          "type": "int32"
+        },
+        {
+          "name": "visit_month",
+          "type": "int8"
+        },
+        {
+          "name": "visit_weekday",
+          "type": "int8"
+        },
+        {
+          "name": "arrival_time_hhmm",
+          "type": "int16"
+        },
+        {
+          "name": "arrival_hour",
+          "type": "int8"
+        },
+        {
+          "name": "wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "wait_status",
+          "type": "large_string"
+        },
+        {
+          "name": "length_of_visit_min",
+          "type": "double"
+        },
+        {
+          "name": "wait_exceeds_visit",
+          "type": "bool"
+        },
+        {
+          "name": "wait_minutes_eligible",
+          "type": "double"
+        },
+        {
+          "name": "age",
+          "type": "int16"
+        },
+        {
+          "name": "sex_code",
+          "type": "int8"
+        },
+        {
+          "name": "triage_level",
+          "type": "int8"
+        },
+        {
+          "name": "triage_status",
+          "type": "large_string"
+        },
+        {
+          "name": "attending_physician_seen",
+          "type": "bool"
+        },
+        {
+          "name": "nurse_practitioner_seen",
+          "type": "bool"
+        },
+        {
+          "name": "physician_assistant_seen",
+          "type": "bool"
+        },
+        {
+          "name": "nodisp",
+          "type": "int8"
+        },
+        {
+          "name": "lwbs",
+          "type": "int8"
+        },
+        {
+          "name": "lbtc",
+          "type": "int8"
+        },
+        {
+          "name": "leftama",
+          "type": "int8"
+        },
+        {
+          "name": "nofu",
+          "type": "int8"
+        },
+        {
+          "name": "retrned",
+          "type": "int8"
+        },
+        {
+          "name": "retreffu",
+          "type": "int8"
+        },
+        {
+          "name": "doa",
+          "type": "int8"
+        },
+        {
+          "name": "dieded",
+          "type": "int8"
+        },
+        {
+          "name": "trannh",
+          "type": "int8"
+        },
+        {
+          "name": "tranpsyc",
+          "type": "int8"
+        },
+        {
+          "name": "tranoth",
+          "type": "int8"
+        },
+        {
+          "name": "admithos",
+          "type": "int8"
+        },
+        {
+          "name": "obshos",
+          "type": "int8"
+        },
+        {
+          "name": "obsdis",
+          "type": "int8"
+        },
+        {
+          "name": "othdisp",
+          "type": "int8"
+        },
+        {
+          "name": "any_early_departure",
+          "type": "bool"
+        },
+        {
+          "name": "departure_flag_overlap",
+          "type": "bool"
+        },
+        {
+          "name": "outcome_status",
+          "type": "large_string"
+        },
+        {
+          "name": "patient_weight",
+          "type": "double"
+        },
+        {
+          "name": "strata",
+          "type": "int32"
+        },
+        {
+          "name": "psu",
+          "type": "int32"
+        },
+        {
+          "name": "survey_year",
+          "type": "partition (from folder name)"
+        }
+      ]
+    },
+    "opd_event_lineage": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 148698,
+      "size_bytes": 5189346,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "event_key",
+          "type": "large_string"
+        },
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_row",
+          "type": "int64"
+        },
+        {
+          "name": "source_activity",
+          "type": "large_string"
+        },
+        {
+          "name": "source_natural_id",
+          "type": "int64"
+        }
+      ]
+    },
+    "opd_events": {
+      "format": "parquet",
+      "files": 5,
+      "rows": 123976,
+      "size_bytes": 8723637,
+      "partition_columns": [
+        "activity"
+      ],
+      "columns": [
+        {
+          "name": "event_key",
+          "type": "large_string"
+        },
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "patient_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "source_natural_id",
+          "type": "int64"
+        },
+        {
+          "name": "source_row",
+          "type": "int64"
+        },
+        {
+          "name": "start_time",
+          "type": "timestamp[us]"
+        },
+        {
+          "name": "start_date",
+          "type": "date32[day]"
+        },
+        {
+          "name": "start_hour",
+          "type": "int8"
+        },
+        {
+          "name": "end_time",
+          "type": "timestamp[us]"
+        },
+        {
+          "name": "end_raw",
+          "type": "large_string"
+        },
+        {
+          "name": "end_status",
+          "type": "large_string"
+        },
+        {
+          "name": "negative_interval",
+          "type": "bool"
+        },
+        {
+          "name": "elapsed_minutes",
+          "type": "double"
+        },
+        {
+          "name": "ambiguous_visit_link",
+          "type": "bool"
+        },
+        {
+          "name": "multiple_payload_variants",
+          "type": "bool"
+        },
+        {
+          "name": "precedes_linked_appointment",
+          "type": "bool"
+        },
+        {
+          "name": "eligible_interval_summary",
+          "type": "bool"
+        },
+        {
+          "name": "resource_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_label",
+          "type": "large_string"
+        },
+        {
+          "name": "metric_semantics",
+          "type": "large_string"
+        },
+        {
+          "name": "activity",
+          "type": "partition (from folder name)"
+        }
+      ]
+    },
+    "opd_visits": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 49912,
+      "size_bytes": 1629427,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "patient_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "appointment_id",
+          "type": "int64"
+        },
+        {
+          "name": "patient_id",
+          "type": "int64"
+        },
+        {
+          "name": "appointment_start",
+          "type": "timestamp[us]"
+        },
+        {
+          "name": "recorded_flow_codes",
+          "type": "large_string"
+        }
+      ]
+    },
+    "pcr_activity_intervals": {
+      "format": "parquet",
+      "files": 3,
+      "rows": 50309,
+      "size_bytes": 4358259,
+      "partition_columns": [
+        "process_kind"
+      ],
+      "columns": [
+        {
+          "name": "process_key",
+          "type": "large_string"
+        },
+        {
+          "name": "parent_process_key",
+          "type": "large_string"
+        },
+        {
+          "name": "activity_instance",
+          "type": "large_string"
+        },
+        {
+          "name": "activity",
+          "type": "large_string"
+        },
+        {
+          "name": "start_event_key",
+          "type": "large_string"
+        },
+        {
+          "name": "end_event_key",
+          "type": "large_string"
+        },
+        {
+          "name": "start_time",
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "end_time",
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "start_date",
+          "type": "date32[day]"
+        },
+        {
+          "name": "start_hour",
+          "type": "int8"
+        },
+        {
+          "name": "elapsed_minutes",
+          "type": "double"
+        },
+        {
+          "name": "is_wait_activity",
+          "type": "bool"
+        },
+        {
+          "name": "metric_semantics",
+          "type": "large_string"
+        },
+        {
+          "name": "process_kind",
+          "type": "partition (from folder name)"
+        }
+      ]
+    },
+    "pcr_events": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 317905,
+      "size_bytes": 8033864,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "event_key",
+          "type": "large_string"
+        },
+        {
+          "name": "process_key",
+          "type": "large_string"
+        },
+        {
+          "name": "source_document",
+          "type": "int32"
+        },
+        {
+          "name": "activity",
+          "type": "large_string"
+        },
+        {
+          "name": "activity_id",
+          "type": "large_string"
+        },
+        {
+          "name": "activity_instance",
+          "type": "large_string"
+        },
+        {
+          "name": "has_activity_instance",
+          "type": "bool"
+        },
+        {
+          "name": "lifecycle",
+          "type": "large_string"
+        },
+        {
+          "name": "engine_transition",
+          "type": "large_string"
+        },
+        {
+          "name": "process_state",
+          "type": "large_string"
+        },
+        {
+          "name": "timestamp_utc",
+          "type": "timestamp[us, tz=UTC]"
+        }
+      ]
+    },
+    "pcr_processes": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 6339,
+      "size_bytes": 1191473,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "process_key",
+          "type": "large_string"
+        },
+        {
+          "name": "process_uuid",
+          "type": "large_string"
+        },
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "process_kind",
+          "type": "large_string"
+        },
+        {
+          "name": "parent_process_key",
+          "type": "large_string"
+        },
+        {
+          "name": "trace_name",
+          "type": "large_string"
+        },
+        {
+          "name": "trace_instance",
+          "type": "int64"
+        },
+        {
+          "name": "index_instance_id",
+          "type": "int64"
+        },
+        {
+          "name": "index_line",
+          "type": "int64"
+        },
+        {
+          "name": "source_file",
+          "type": "large_string"
+        },
+        {
+          "name": "last_recorded_engine_state",
+          "type": "large_string"
+        },
+        {
+          "name": "engine_abandoned",
+          "type": "bool"
+        },
+        {
+          "name": "first_event_utc",
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "last_event_utc",
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "log_span_minutes",
+          "type": "double"
+        }
+      ]
+    }
+  },
+  "curated": {
+    "dim_source": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 4,
+      "size_bytes": 5588,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "name",
+          "type": "large_string"
+        },
+        {
+          "name": "nature",
+          "type": "large_string"
+        },
+        {
+          "name": "row_unit",
+          "type": "large_string"
+        },
+        {
+          "name": "time_coverage",
+          "type": "large_string"
+        },
+        {
+          "name": "answers_questions",
+          "type": "large_string"
+        },
+        {
+          "name": "limitations",
+          "type": "large_string"
+        }
+      ]
+    },
+    "fact_ed_visits": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 66795,
+      "size_bytes": 763571,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "survey_year",
+          "type": "int16"
+        },
+        {
+          "name": "wait_minutes_to_provider",
+          "type": "double"
+        },
+        {
+          "name": "wait_status",
+          "type": "large_string"
+        },
+        {
+          "name": "total_visit_minutes",
+          "type": "double"
+        },
+        {
+          "name": "early_departure",
+          "type": "bool"
+        },
+        {
+          "name": "departure_type",
+          "type": "large_string"
+        },
+        {
+          "name": "age",
+          "type": "int16"
+        },
+        {
+          "name": "triage_level",
+          "type": "int8"
+        },
+        {
+          "name": "triage_group",
+          "type": "large_string"
+        },
+        {
+          "name": "arrival_hour",
+          "type": "int8"
+        },
+        {
+          "name": "patient_weight",
+          "type": "double"
+        },
+        {
+          "name": "wait_semantics",
+          "type": "large_string"
+        }
+      ]
+    },
+    "fact_lab_activity_intervals": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 50309,
+      "size_bytes": 1054344,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "process_key",
+          "type": "large_string"
+        },
+        {
+          "name": "process_kind",
+          "type": "large_string"
+        },
+        {
+          "name": "activity",
+          "type": "large_string"
+        },
+        {
+          "name": "is_wait_activity",
+          "type": "bool"
+        },
+        {
+          "name": "start_time",
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "start_date",
+          "type": "date32[day]"
+        },
+        {
+          "name": "start_hour",
+          "type": "int8"
+        },
+        {
+          "name": "elapsed_minutes",
+          "type": "double"
+        }
+      ]
+    },
+    "fact_opd_stage_intervals": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 67909,
+      "size_bytes": 1437828,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "case_key",
+          "type": "large_string"
+        },
+        {
+          "name": "patient_key",
+          "type": "large_string"
+        },
+        {
+          "name": "stage",
+          "type": "large_string"
+        },
+        {
+          "name": "test_name",
+          "type": "large_string"
+        },
+        {
+          "name": "start_time",
+          "type": "timestamp[us]"
+        },
+        {
+          "name": "start_date",
+          "type": "date32[day]"
+        },
+        {
+          "name": "start_hour",
+          "type": "int8"
+        },
+        {
+          "name": "elapsed_minutes",
+          "type": "double"
+        },
+        {
+          "name": "resource_key",
+          "type": "large_string"
+        },
+        {
+          "name": "metric_semantics",
+          "type": "large_string"
+        }
+      ]
+    },
+    "kpi_early_departure_by_source": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 10,
+      "size_bytes": 4080,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "source_system",
+          "type": "large_string"
+        },
+        {
+          "name": "departure_type",
+          "type": "large_string"
+        },
+        {
+          "name": "visits",
+          "type": "int64"
+        },
+        {
+          "name": "pct_of_source_visits",
+          "type": "double"
+        },
+        {
+          "name": "note",
+          "type": "large_string"
+        }
+      ]
+    },
+    "kpi_ed_by_arrival_hour": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 24,
+      "size_bytes": 5845,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "arrival_hour",
+          "type": "int8"
+        },
+        {
+          "name": "visits",
+          "type": "int64"
+        },
+        {
+          "name": "visits_with_valid_wait",
+          "type": "int64"
+        },
+        {
+          "name": "median_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "early_departures",
+          "type": "int64"
+        },
+        {
+          "name": "early_departure_pct",
+          "type": "double"
+        }
+      ]
+    },
+    "kpi_ed_by_triage": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 7,
+      "size_bytes": 5314,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "triage_group",
+          "type": "large_string"
+        },
+        {
+          "name": "visits",
+          "type": "int64"
+        },
+        {
+          "name": "visits_with_valid_wait",
+          "type": "int64"
+        },
+        {
+          "name": "median_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "early_departures",
+          "type": "int64"
+        },
+        {
+          "name": "early_departure_pct",
+          "type": "double"
+        }
+      ]
+    },
+    "kpi_ed_by_year": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 4,
+      "size_bytes": 6497,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "survey_year",
+          "type": "int16"
+        },
+        {
+          "name": "visits",
+          "type": "int64"
+        },
+        {
+          "name": "visits_with_valid_wait",
+          "type": "int64"
+        },
+        {
+          "name": "median_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p95_wait_minutes",
+          "type": "double"
+        },
+        {
+          "name": "early_departures",
+          "type": "int64"
+        },
+        {
+          "name": "early_departure_pct",
+          "type": "double"
+        },
+        {
+          "name": "note",
+          "type": "large_string"
+        }
+      ]
+    },
+    "kpi_lab_activity": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 26,
+      "size_bytes": 7485,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "process_kind",
+          "type": "large_string"
+        },
+        {
+          "name": "activity",
+          "type": "large_string"
+        },
+        {
+          "name": "is_wait_activity",
+          "type": "bool"
+        },
+        {
+          "name": "n",
+          "type": "int64"
+        },
+        {
+          "name": "median_minutes",
+          "type": "double"
+        },
+        {
+          "name": "mean_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p95_minutes",
+          "type": "double"
+        },
+        {
+          "name": "max_minutes",
+          "type": "double"
+        }
+      ]
+    },
+    "kpi_lab_wait_by_hour": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 16,
+      "size_bytes": 6022,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "start_hour",
+          "type": "int8"
+        },
+        {
+          "name": "n",
+          "type": "int64"
+        },
+        {
+          "name": "median_minutes",
+          "type": "double"
+        },
+        {
+          "name": "mean_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p95_minutes",
+          "type": "double"
+        },
+        {
+          "name": "max_minutes",
+          "type": "double"
+        },
+        {
+          "name": "hour_basis",
+          "type": "large_string"
+        }
+      ]
+    },
+    "kpi_opd_coverage": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 5,
+      "size_bytes": 3979,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "stage",
+          "type": "large_string"
+        },
+        {
+          "name": "appointments_with_stage_recorded",
+          "type": "int64"
+        },
+        {
+          "name": "all_appointments",
+          "type": "int64"
+        },
+        {
+          "name": "recorded_pct",
+          "type": "double"
+        },
+        {
+          "name": "note",
+          "type": "large_string"
+        }
+      ]
+    },
+    "kpi_opd_lab_tests": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 25,
+      "size_bytes": 6133,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "test_name",
+          "type": "large_string"
+        },
+        {
+          "name": "n",
+          "type": "int64"
+        },
+        {
+          "name": "median_minutes",
+          "type": "double"
+        },
+        {
+          "name": "mean_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p95_minutes",
+          "type": "double"
+        },
+        {
+          "name": "max_minutes",
+          "type": "double"
+        }
+      ]
+    },
+    "kpi_opd_stage_by_hour": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 74,
+      "size_bytes": 7721,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "stage",
+          "type": "large_string"
+        },
+        {
+          "name": "start_hour",
+          "type": "int8"
+        },
+        {
+          "name": "n",
+          "type": "int64"
+        },
+        {
+          "name": "median_minutes",
+          "type": "double"
+        },
+        {
+          "name": "mean_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p95_minutes",
+          "type": "double"
+        },
+        {
+          "name": "max_minutes",
+          "type": "double"
+        }
+      ]
+    },
+    "kpi_opd_stage_intervals": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 4,
+      "size_bytes": 4824,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "stage",
+          "type": "large_string"
+        },
+        {
+          "name": "n",
+          "type": "int64"
+        },
+        {
+          "name": "median_minutes",
+          "type": "double"
+        },
+        {
+          "name": "mean_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p90_minutes",
+          "type": "double"
+        },
+        {
+          "name": "p95_minutes",
+          "type": "double"
+        },
+        {
+          "name": "max_minutes",
+          "type": "double"
+        }
+      ]
+    },
+    "question_coverage": {
+      "format": "parquet",
+      "files": 1,
+      "rows": 6,
+      "size_bytes": 4540,
+      "partition_columns": [],
+      "columns": [
+        {
+          "name": "question",
+          "type": "large_string"
+        },
+        {
+          "name": "status",
+          "type": "large_string"
+        },
+        {
+          "name": "sources",
+          "type": "large_string"
+        },
+        {
+          "name": "curated_tables",
+          "type": "large_string"
+        },
+        {
+          "name": "evidence_limit",
+          "type": "large_string"
+        }
+      ]
+    }
+  }
+}
