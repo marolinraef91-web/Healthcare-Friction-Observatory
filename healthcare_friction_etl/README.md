@@ -20,15 +20,15 @@ flowchart LR
     D --> E[data/curated<br/>facts + KPIs]
     A & C & E --> F[upload_azure.py]
     F --> G[(Azure Storage<br/>ADLS Gen2)]
-    G --> H[Synapse serverless<br/>views = Data Catalog]
-    H --> I[SQL queries / BI]
+    A & C & E --> H[build_catalog.py<br/>docs/data_catalog.md]
+    G --> I[Next step: Snowflake<br/>load from storage]
 ```
 
 | Layer | Folder | Content |
 |---|---|---|
-| Raw | `data/raw` | Step 1 output tables, exactly as received (never modified). Original source files stay in the Step 1 package. |
-| Processed | `data/processed` | One Parquet table per source table: snake_case names, explicit types, sentinel codes turned into nulls, partitioned where useful. |
-| Curated | `data/curated` | 15 analysis-ready tables: 3 facts, 10 KPI tables, `dim_source`, `question_coverage`. |
+| Raw (bronze) | `data/raw` | Step 1 output tables, exactly as received (never modified). Original source files stay in the Step 1 package. |
+| Processed (silver) | `data/processed` | One Parquet table per source table: snake_case names, explicit types, sentinel codes turned into nulls, partitioned where useful. |
+| Curated (gold) | `data/curated` | 15 analysis-ready tables: 3 facts, 10 KPI tables, `dim_source`, `question_coverage`. |
 
 ## Sources (kept separate on purpose)
 
@@ -45,8 +45,9 @@ They are different populations. **No cross-source patient join is made.**
 
 ```
 pip install -r requirements.txt
-python -m pytest                    # 32 tests
+python -m pytest                    # 34 tests
 python src/run_pipeline.py          # raw -> processed -> curated (about 6 s)
+python src/build_catalog.py         # writes docs/data_catalog.md and .json
 ```
 
 Individual steps: `src/etl_nhamcs.py`, `etl_mimic.py`, `etl_opd.py`,
@@ -78,21 +79,44 @@ anything is written.
   does not prove its cause. `engine_abandoned` is a system state, not patient
   drop-out.
 
-## Cloud deployment (Azure)
+## Cloud storage (Azure)
 
-AWS equivalents: Storage account (ADLS Gen2) = S3, Synapse serverless views =
-Glue Data Catalog, Synapse SQL = Athena.
+AWS equivalent: Storage account (ADLS Gen2) = S3. The three layers are uploaded
+as folders inside one container (`healthcare-friction`): `raw/` (bronze),
+`processed/` (silver), `curated/` (gold).
 
-1. Create a Storage account with **Hierarchical namespace** enabled.
-2. Set `AZURE_STORAGE_CONNECTION_STRING` (Access keys page of the account).
-3. `python src/upload_azure.py` uploads `raw/`, `processed/`, `curated/`
-   (`--dry-run` lists the files first).
-4. Create a Synapse workspace on that account and make sure your user has the
-   *Storage Blob Data Contributor* role on it.
-5. `python src/make_synapse_sql.py --account <storage_account_name>` writes
-   `docs/synapse_catalog.sql`. Run PART 1 on `master`, then PART 2 on the new
-   `healthcare_friction` database. This creates 23 views (8 processed, 15 curated).
-6. Query them, for example `SELECT * FROM curated.question_coverage;`.
+1. Create a Storage account with **Hierarchical namespace** enabled (Primary
+   service: *Azure Data Lake Storage Gen2*) and a container `healthcare-friction`.
+2. Set the connection string in the current PowerShell window (Access keys page):
+   `$env:AZURE_STORAGE_CONNECTION_STRING = "<connection string>"`.
+   **It is a secret: never commit it or paste it in chat.**
+3. `python src/upload_azure.py --container healthcare-friction --dry-run` lists
+   the files, then run without `--dry-run`. 40 files (52.6 MB) are uploaded;
+   re-running replaces the old copy first, so nothing is duplicated.
+
+### Data catalog (Glue Crawler / Data Catalog equivalent)
+
+`python src/build_catalog.py` scans all three layers and writes
+`docs/data_catalog.md` and `docs/data_catalog.json` (tables, columns, types,
+row counts, partitions). It runs locally and needs no cloud service.
+
+### Synapse (not completed)
+
+`src/make_synapse_sql.py` generates `docs/synapse_catalog.sql` (23 SQL views over
+the Parquet files). Creating the Synapse workspace was **blocked by the Azure for
+Students subscription**: Poland Central is not allowed by policy, Germany West
+Central refuses new SQL servers, and Spain Central has Synapse disabled for the
+subscription. The Python data catalog above covers the same need. The SQL file
+is ready to run if a subscription that allows Synapse becomes available.
+
+### Reading the data from GitHub
+
+The `data/raw` and `data/curated` folders are committed to the repository so the
+next person can load them. The repository is **private**, so a tool such as Azure
+cannot download the files by URL without a token; either make the repository
+public (only if the data may be shared), use a token, or upload with
+`upload_azure.py` from a local clone. `data/processed` is not committed because
+`run_pipeline.py` regenerates it in seconds.
 
 ## Which questions the data can answer
 
@@ -109,9 +133,9 @@ Glue Data Catalog, Synapse SQL = Athena.
 
 ```
 src/        common.py, etl_*.py, build_curated.py, run_pipeline.py,
-            upload_azure.py, make_synapse_sql.py
+            upload_azure.py, make_synapse_sql.py, build_catalog.py
 tests/      unit tests plus real-data checks (skipped if data is absent)
-data/       raw / processed / curated   (git-ignored)
-docs/       generated SQL catalog
+data/       raw / curated (committed); processed (git-ignored)
+docs/       data catalog (md, json) and Synapse SQL
 notebooks/  exploration notebooks
 ```
