@@ -1,0 +1,10 @@
+{
+  "source": "MIMIC-IV-ED Demo v2.2",
+  "visits": 222,
+  "patients": 64,
+  "early_departure_visits": 5,
+  "median_total_ed_stay_minutes": 350.5,
+  "missing_admission_link": 50,
+  "published_demo_checksum_matches": true,
+  "full_mimic_available": false
+}

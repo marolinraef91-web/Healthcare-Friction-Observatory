@@ -1,0 +1,5 @@
+year,sampled_visits,lwbs,lbtc,leftama,distinct_early_departure,overlapping_departure_flags,missing_disposition,disposition_conflicts,eligible_waits,wait_exceeds_visit,median_provider_wait_minutes,p95_provider_wait_minutes
+2019,19481,222,154,190,551,15,208,0,16369,0,15.0,158.59999999999854
+2020,14860,141,121,176,414,24,84,0,12974,0,11.0,102.0
+2021,16207,243,173,176,570,22,131,0,13870,0,14.0,131.0
+2022,16025,327,221,228,748,28,106,0,13272,0,14.0,146.0

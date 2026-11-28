@@ -1,0 +1,9 @@
+file,rows,columns,compressed_mib
+mimic_demo_visits.csv.gz,222,16,0.0082550048828125
+nhamcs_visits.csv.gz,66573,45,1.4288320541381836
+opd_event_lineage.csv.gz,148698,5,3.147226333618164
+opd_events.csv.gz,123976,22,5.11328125
+opd_visits.csv.gz,49912,7,0.7324752807617188
+pcr_activity_intervals.csv.gz,50309,14,2.628145217895508
+pcr_events.csv.gz,317905,12,6.873006820678711
+pcr_processes.csv.gz,6339,13,0.5653762817382812

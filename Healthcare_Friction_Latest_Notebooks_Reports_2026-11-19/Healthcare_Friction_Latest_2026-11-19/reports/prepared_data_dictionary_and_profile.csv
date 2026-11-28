@@ -1,0 +1,135 @@
+table,field,dtype,missing,unique,definition
+mimic_demo_visits.csv.gz,subject_id,int64,0,64,De-identified patient identifier within MIMIC; not linkable to other sources.
+mimic_demo_visits.csv.gz,hadm_id,float64,50,171,Linked hospital admission identifier if present; missing is not dropout.
+mimic_demo_visits.csv.gz,stay_id,int64,0,222,Unique ED stay identifier.
+mimic_demo_visits.csv.gz,intime,str,0,222,ED entry timestamp with MIMIC de-identification date shifts.
+mimic_demo_visits.csv.gz,outtime,str,0,222,"ED exit timestamp, not doctor service completion."
+mimic_demo_visits.csv.gz,gender,str,0,2,Source gender category.
+mimic_demo_visits.csv.gz,race,str,0,12,Source race category.
+mimic_demo_visits.csv.gz,arrival_transport,str,0,4,Recorded transport category.
+mimic_demo_visits.csv.gz,disposition,str,0,7,Source ED departure disposition; preserve explicit categories.
+mimic_demo_visits.csv.gz,source_system,str,0,1,"Independent observed source: nhamcs, pcr, opd or mimic_demo."
+mimic_demo_visits.csv.gz,source_nature,str,0,1,"Observed survey, publisher-reported observational log or real de-identified demo."
+mimic_demo_visits.csv.gz,case_key,str,0,222,Source-qualified visit identifier; never join across independent populations.
+mimic_demo_visits.csv.gz,patient_key,str,0,64,Patient ID qualified by source; no cross-source patient match.
+mimic_demo_visits.csv.gz,total_ed_stay_minutes,float64,0,203,"ED exit minus entry in minutes; includes care, not specifically waiting."
+mimic_demo_visits.csv.gz,early_departure_recorded,bool,0,2,"MIMIC disposition is LWBS, LEFT AGAINST MEDICAL ADVICE or ELOPED. Not a longitudinal treatment-completion label."
+mimic_demo_visits.csv.gz,metric_semantics,str,0,1,Defines the metric scope; elapsed workflow/recorded intervals and total stays are not interchangeable queue waits.
+nhamcs_visits.csv.gz,survey_year,int64,0,4,Annual public-use release; included in visit identity.
+nhamcs_visits.csv.gz,VMONTH,int64,0,12,Month of Visit
+nhamcs_visits.csv.gz,VDAYR,int64,0,7,Day of Week of Visit
+nhamcs_visits.csv.gz,ARRTIME,int64,0,1441,Arrival time (military time)
+nhamcs_visits.csv.gz,WAITTIME,int64,0,602,"Wait time to first provider (Physician/APRN/PA) contact, in minutes"
+nhamcs_visits.csv.gz,LOV,int64,0,2249,Length of visit in minutes
+nhamcs_visits.csv.gz,AGE,int64,0,95,Patient age in years
+nhamcs_visits.csv.gz,SEX,int64,0,2,Patient sex
+nhamcs_visits.csv.gz,IMMEDR,int64,0,9,Immediacy with which patient should be seen (unimputed)
+nhamcs_visits.csv.gz,ATTPHYS,int64,0,2,ED attending physician seen
+nhamcs_visits.csv.gz,NURSEPR,int64,0,2,Nurse practitioner seen
+nhamcs_visits.csv.gz,PHYSASST,int64,0,2,Physician assistant seen
+nhamcs_visits.csv.gz,PATWT,float64,0,988,Patient visit weight
+nhamcs_visits.csv.gz,CSTRATM,int64,0,20,Clustered CSTRATM -- masked
+nhamcs_visits.csv.gz,CPSUM,int64,0,214,Clustered CPSUM -- masked
+nhamcs_visits.csv.gz,PATCODE,int64,0,197,Patient code
+nhamcs_visits.csv.gz,HOSPCODE,int64,0,210,Hospital number
+nhamcs_visits.csv.gz,NODISP,int64,0,2,No answer to disposition item
+nhamcs_visits.csv.gz,LWBS,int64,0,2,Left without being seen (LWBS)
+nhamcs_visits.csv.gz,LBTC,int64,0,2,Left before treatment complete (LBTC)
+nhamcs_visits.csv.gz,LEFTAMA,int64,0,2,Left AMA (against medical advice)
+nhamcs_visits.csv.gz,NOFU,int64,0,2,No follow-up planned
+nhamcs_visits.csv.gz,RETRNED,int64,0,2,Return to ED
+nhamcs_visits.csv.gz,RETREFFU,int64,0,2,Return/refer to physician/clinic for FU
+nhamcs_visits.csv.gz,DOA,int64,0,2,DOA
+nhamcs_visits.csv.gz,DIEDED,int64,0,2,Died in ED
+nhamcs_visits.csv.gz,TRANNH,int64,0,2,Return/Transfer to nursing home
+nhamcs_visits.csv.gz,TRANPSYC,int64,0,2,Transfer to psychiatric hospital
+nhamcs_visits.csv.gz,TRANOTH,int64,0,2,Transfer to non-psychiatric hospital
+nhamcs_visits.csv.gz,ADMITHOS,int64,0,2,Admit to this hospital
+nhamcs_visits.csv.gz,OBSHOS,int64,0,2,"Admit to observation unit, then hospitalized"
+nhamcs_visits.csv.gz,OBSDIS,int64,0,2,"Admit to observation unit, then discharged"
+nhamcs_visits.csv.gz,OTHDISP,int64,0,2,Other disposition
+nhamcs_visits.csv.gz,source_system,str,0,1,"Independent observed source: nhamcs, pcr, opd or mimic_demo."
+nhamcs_visits.csv.gz,source_nature,str,0,1,"Observed survey, publisher-reported observational log or real de-identified demo."
+nhamcs_visits.csv.gz,case_key,str,0,66573,Source-qualified visit identifier; never join across independent populations.
+nhamcs_visits.csv.gz,wait_minutes_reported,float64,10088,600,"WAITTIME when nonnegative; minutes to first physician/APRN/PA, else null."
+nhamcs_visits.csv.gz,visit_minutes_reported,float64,3520,2248,"LOV when nonnegative; arrival-to-discharge minutes, else null."
+nhamcs_visits.csv.gz,wait_exceeds_visit,bool,0,1,Reported nonnegative provider wait exceeds reported nonnegative visit duration.
+nhamcs_visits.csv.gz,wait_eligible,bool,0,2,Reported wait exists and does not exceed known visit length.
+nhamcs_visits.csv.gz,wait_minutes_eligible,float64,10088,600,Reported provider wait restricted by wait_eligible.
+nhamcs_visits.csv.gz,any_early_departure_recorded,bool,0,2,"Logical OR of LWBS=1, LBTC=1 and LEFTAMA=1; not a full-course treatment outcome."
+nhamcs_visits.csv.gz,departure_flag_overlap,bool,0,2,More than one early-departure checkbox selected; do not sum categories as distinct visits.
+nhamcs_visits.csv.gz,disposition_conflict,bool,0,1,NODISP=1 and another disposition checkbox=1.
+nhamcs_visits.csv.gz,outcome_status,str,0,3,conflicting_disposition / unknown_disposition / early_departure_recorded / no_early_departure_recorded. Last value does not prove completion.
+opd_event_lineage.csv.gz,event_key,str,0,123976,Unique source-qualified event identity. PCR uses process UUID and YAML document number; common PCR interval keys use activity UUID.
+opd_event_lineage.csv.gz,case_key,str,0,49912,Source-qualified visit identifier; never join across independent populations.
+opd_event_lineage.csv.gz,source_row,int64,0,62422,Original OPD record_no for lineage.
+opd_event_lineage.csv.gz,source_activity,str,0,5,OPD stage label for this source-row association.
+opd_event_lineage.csv.gz,source_natural_id,int64,0,119461,Native OPD service/appointment identifier; may have multiple visit associations or payload variants.
+opd_events.csv.gz,source_system,str,0,1,"Independent observed source: nhamcs, pcr, opd or mimic_demo."
+opd_events.csv.gz,source_nature,str,0,1,"Observed survey, publisher-reported observational log or real de-identified demo."
+opd_events.csv.gz,event_key,str,0,123976,Unique source-qualified event identity. PCR uses process UUID and YAML document number; common PCR interval keys use activity UUID.
+opd_events.csv.gz,case_key,str,1379,49912,Source-qualified visit identifier; never join across independent populations.
+opd_events.csv.gz,patient_key,str,0,39442,Patient ID qualified by source; no cross-source patient match.
+opd_events.csv.gz,activity,str,0,5,Source workflow activity label. Trailing whitespace is retained.
+opd_events.csv.gz,source_natural_id,int64,0,119461,Native OPD service/appointment identifier; may have multiple visit associations or payload variants.
+opd_events.csv.gz,source_row,int64,0,62291,Original OPD record_no for lineage.
+opd_events.csv.gz,start_raw,str,12,80899,Original unmodified timestamp text.
+opd_events.csv.gz,end_raw,str,49921,56465,"Original unmodified timestamp text, absent for appointment anchors."
+opd_events.csv.gz,start_time,str,12,80899,"Activity start timestamp, UTC for PCR; legacy source clock rules remain in clock_basis."
+opd_events.csv.gz,end_time,str,54564,54126,"Activity complete timestamp, UTC for PCR."
+opd_events.csv.gz,clock_basis,str,0,1,OPD local timezone unspecified; PCR retains original offset and normalizes timestamps to UTC.
+opd_events.csv.gz,elapsed_minutes,float64,54625,1514,(end_time - start_time) in minutes; interpret according to metric_semantics.
+opd_events.csv.gz,duration_valid,bool,0,2,Nonnegative matched start/complete interval; PCR labels also agree.
+opd_events.csv.gz,ambiguous_visit_link,bool,0,2,Native OPD service ID links to multiple appointments; prepared case_key is left null.
+opd_events.csv.gz,multiple_payload_variants,bool,0,2,OPD natural ID has more than one distinct patient/timestamp/resource/label payload.
+opd_events.csv.gz,precedes_linked_appointment,bool,0,2,Parsed OPD stage start precedes its retained source appointment anchor.
+opd_events.csv.gz,eligible_interval_summary,bool,0,2,"OPD interval nonnegative, unambiguous, single payload and not before its appointment anchor."
+opd_events.csv.gz,resource_key,str,73408,98,Source-qualified OPD prescriber/account ID; not evidence of staffed capacity.
+opd_events.csv.gz,source_label,str,100480,310,"Source test, imaging or medication label."
+opd_events.csv.gz,metric_semantics,str,0,2,Defines the metric scope; elapsed workflow/recorded intervals and total stays are not interchangeable queue waits.
+opd_visits.csv.gz,appointment_id,int64,0,49912,Appointment identifier; repeats across source rows and is the candidate OPD visit key.
+opd_visits.csv.gz,patient_id,int64,0,39442,Anonymized patient identifier within HospitalOPD only.
+opd_visits.csv.gz,appointment_start_datetime,str,0,43305,Recorded appointment start; physical arrival is not established.
+opd_visits.csv.gz,case_key,str,0,49912,Source-qualified visit identifier; never join across independent populations.
+opd_visits.csv.gz,patient_key,str,0,39442,Patient ID qualified by source; no cross-source patient match.
+opd_visits.csv.gz,source_system,str,0,1,"Independent observed source: nhamcs, pcr, opd or mimic_demo."
+opd_visits.csv.gz,recorded_flow_codes,str,0,17,Distinct source flow_code values associated with the appointment; not an intended-care-plan definition.
+pcr_activity_intervals.csv.gz,process_key,str,0,6335,"pcr:process_UUID; process instance, not patient ID."
+pcr_activity_intervals.csv.gz,activity_instance,str,0,50309,cpee:activity_uuid; distinct invocation within a process.
+pcr_activity_intervals.csv.gz,start_event_key,str,0,50309,Lineage key of unique start document used by interval.
+pcr_activity_intervals.csv.gz,activity,str,0,26,Source workflow activity label. Trailing whitespace is retained.
+pcr_activity_intervals.csv.gz,start_time,str,0,49059,"Activity start timestamp, UTC for PCR; legacy source clock rules remain in clock_basis."
+pcr_activity_intervals.csv.gz,end_event_key,str,0,50309,Lineage key of unique complete document used by interval.
+pcr_activity_intervals.csv.gz,end_activity,str,0,26,"Complete-event label, checked against start-event label."
+pcr_activity_intervals.csv.gz,end_time,str,0,48745,"Activity complete timestamp, UTC for PCR."
+pcr_activity_intervals.csv.gz,elapsed_minutes,float64,0,28600,(end_time - start_time) in minutes; interpret according to metric_semantics.
+pcr_activity_intervals.csv.gz,duration_valid,bool,0,1,Nonnegative matched start/complete interval; PCR labels also agree.
+pcr_activity_intervals.csv.gz,explicit_wait_activity,bool,0,2,"Source activity label starts with Wait for; workflow wait, not necessarily patient waiting."
+pcr_activity_intervals.csv.gz,metric_semantics,str,0,2,Defines the metric scope; elapsed workflow/recorded intervals and total stays are not interchangeable queue waits.
+pcr_activity_intervals.csv.gz,process_kind,str,0,3,"sample, wellplate or controller as defined by index labels."
+pcr_activity_intervals.csv.gz,parent_process_key,str,3799,169,"Parent UUID from index indentation, within PCR only."
+pcr_events.csv.gz,event_key,str,0,317905,Unique source-qualified event identity. PCR uses process UUID and YAML document number; common PCR interval keys use activity UUID.
+pcr_events.csv.gz,process_key,str,0,6339,"pcr:process_UUID; process instance, not patient ID."
+pcr_events.csv.gz,source_document,int64,0,63695,"One-based YAML document ordinal in member file, including the log header."
+pcr_events.csv.gz,activity,str,59095,31,Source workflow activity label. Trailing whitespace is retained.
+pcr_events.csv.gz,activity_id,str,0,14,Workflow node identifier cpee:activity.
+pcr_events.csv.gz,activity_instance,str,59095,83790,cpee:activity_uuid; distinct invocation within a process.
+pcr_events.csv.gz,lifecycle,str,0,3,XES lifecycle transition; only unique start/complete pairs produce durations.
+pcr_events.csv.gz,engine_transition,str,0,10,"Original cpee:lifecycle:transition, including engine/data notifications."
+pcr_events.csv.gz,process_state,str,297488,6,cpee:state if present; empty for other events.
+pcr_events.csv.gz,timestamp_raw,str,0,267187,Original timestamp including timezone offset.
+pcr_events.csv.gz,instance_consistent,bool,0,1,Event cpee:instance matches the member filename process UUID.
+pcr_events.csv.gz,timestamp_utc,str,0,267187,Timezone-normalized timestamp; never use file order as chronology.
+pcr_processes.csv.gz,process_key,str,0,6339,"pcr:process_UUID; process instance, not patient ID."
+pcr_processes.csv.gz,process_uuid,str,0,6339,Process UUID found in filename and log header.
+pcr_processes.csv.gz,trace_name,str,0,4775,Original cpee:name in YAML log header.
+pcr_processes.csv.gz,trace_instance,int64,0,6339,Original concept:name engine instance number; not the linkage key.
+pcr_processes.csv.gz,source_file,str,0,6339,Member path in original PCR ZIP.
+pcr_processes.csv.gz,parent_process_key,str,4,169,"Parent UUID from index indentation, within PCR only."
+pcr_processes.csv.gz,process_kind,str,0,3,"sample, wellplate or controller as defined by index labels."
+pcr_processes.csv.gz,index_name,str,0,4775,Unmodified hierarchy label from publisher index.txt.
+pcr_processes.csv.gz,index_instance_id,int64,0,6339,Numeric engine ID listed in index; not the linkage key.
+pcr_processes.csv.gz,index_line,int64,0,6339,One-based source index line for lineage.
+pcr_processes.csv.gz,last_recorded_engine_state,str,0,2,Latest logged state by timestamp and document ordinal; abandoned is not patient dropout.
+pcr_processes.csv.gz,first_event_utc,str,0,6339,"Earliest timestamp observed in this process log, not necessarily hospital/sample arrival."
+pcr_processes.csv.gz,last_event_utc,str,0,5890,"Latest timestamp observed in this process log, not necessarily a complete treatment endpoint."

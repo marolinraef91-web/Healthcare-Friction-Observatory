@@ -1,0 +1,7 @@
+question,status,evidence_limit
+1. Wait before seeing a doctor,PARTIAL,CDC reports first physician/APRN/PA contact; no verified doctor-only timestamp.
+2. Department with longest queue wait,NOT ESTABLISHED,No comparable linked department queue measurements for one real hospital.
+3. Laboratory bottleneck,PARTIAL,Observed named workflow delays; no evidence establishing staffing/equipment cause.
+4. Patients not completing treatment,SUPPORTED WITH LIMITED SCOPE,Explicit ED early departures in CDC and MIMIC demo; not a full hospital treatment funnel or later adherence.
+5. Enough staff/equipment,NOT ESTABLISHED,Missing linked real rosters/capacity and an agreed service target.
+6. Adding staff/equipment,NOT ESTABLISHED,No observed intervention or validated model based on adequate real inputs.

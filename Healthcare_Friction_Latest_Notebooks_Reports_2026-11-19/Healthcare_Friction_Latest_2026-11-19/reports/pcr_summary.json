@@ -1,0 +1,14 @@
+{
+  "process_logs": 6339,
+  "index_rows": 6339,
+  "event_documents": 317905,
+  "paired_intervals": 50309,
+  "eligible_intervals": 50309,
+  "process_kind_counts": {
+    "sample": 6166,
+    "wellplate": 165,
+    "controller": 8
+  },
+  "first_timestamp": "2023-04-02 15:59:59.568000+00:00",
+  "last_timestamp": "2023-06-14 07:25:03.527000+00:00"
+}

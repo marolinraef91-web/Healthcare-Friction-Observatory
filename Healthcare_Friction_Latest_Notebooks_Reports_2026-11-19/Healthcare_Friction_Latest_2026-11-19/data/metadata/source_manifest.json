@@ -1,0 +1,141 @@
+[
+  {
+    "path": "data/raw/nhamcs/2019/ED2019-stata.zip",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ED2019-stata.zip",
+    "bytes": 2737522,
+    "sha256": "1c62f4f240390b9f73bf32bce2b65ec662e98db13d81bfe5aaa5192a148aae9f",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:52.899075+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2019/ed2019.do",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2019.do",
+    "bytes": 290627,
+    "sha256": "71d724a58916cd349ed820b1403741fbc6a07c8fc7a867fd27a89dabd04a7127",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:50.380359+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2019/documentation.pdf",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc19-ed-508.pdf",
+    "bytes": 1792911,
+    "sha256": "699b47653c588660d65df87eb29052be35745a65e303b693754cb699144146eb",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:52.348231+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2020/ed2020-stata.zip",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2020-stata.zip",
+    "bytes": 2120650,
+    "sha256": "1c9de2ddd3e3ada0fa1b9faafeac6471f5f27b4e614908636d4eaff511d93a1b",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:55.948816+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2020/ed2020.do",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2020.do",
+    "bytes": 294382,
+    "sha256": "f589c0232103eb8587041ad21aaa5670190b0101bcc768c527b9deb7baf91fac",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:53.928481+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2020/documentation.pdf",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc20-ed-508.pdf",
+    "bytes": 1872639,
+    "sha256": "7156d4af7fb80ca5810a9cc257a0bfd9dd522ae9b7c9620f304bc1f95ebc3265",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:57.984273+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2021/ed2021-stata.zip",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2021-stata.zip",
+    "bytes": 4641221,
+    "sha256": "d1e33d8189077b6ad3271068f9765dd96c3affbfe628f2079611326968623e47",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:58:06.360614+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2021/ed2021.do",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2021.do",
+    "bytes": 289783,
+    "sha256": "febed771f0b4b73a09db5ef0e8040633fd851eea4b711be285635b25d82d6411",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:57:57.404210+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2021/documentation.pdf",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc21-ed-508.pdf",
+    "bytes": 2041043,
+    "sha256": "4ca51915129f1624f922c159bd5998167c7b3eea2e97d61daa8a0a61903c79ec",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:58:00.814631+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2022/ed2022-stata.zip",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2022-stata.zip",
+    "bytes": 2311045,
+    "sha256": "aa32e635ef9564b1c8e03cea16c87ec2ed02e9a928d22a257df18100a38ad683",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:58:01.165825+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2022/ed2022.do",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/stata/ed2022.do",
+    "bytes": 290097,
+    "sha256": "4ad65dfc9dbdacbb8c44d5017f6f9bad69f71a9a36cbcd9722dcee60519a8022",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:58:02.193286+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/nhamcs/2022/documentation.pdf",
+    "url": "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NHAMCS/doc22-ed-508.pdf",
+    "bytes": 2646922,
+    "sha256": "2f79b33f790eb26e7d737ddb49169af66df047503f07e3ba2da07e92f6661490",
+    "status": "downloaded",
+    "verified_at_utc": "2026-11-17T19:58:11.202177+00:00",
+    "source": "nhamcs"
+  },
+  {
+    "path": "data/raw/pcr/PCR_Lab_Data.zip",
+    "url": "https://zenodo.org/records/11617408/files/PCR_Lab_Data.zip?download=1",
+    "bytes": 31785077,
+    "sha256": "517c7bf387cee74efa87202b0a83c2db92c07c12dbfb6da840cb27f0360614d4",
+    "published_md5": "ef6cba2876c15797f5540843ce96aea8",
+    "status": "downloaded",
+    "license": "CC-BY-4.0",
+    "author": "Greschner, Jan Andre",
+    "record": "https://zenodo.org/records/11617408",
+    "source": "pcr"
+  },
+  {
+    "path": "data/raw/opd/HospitalOPD-noname.csv",
+    "source": "opd",
+    "url": "https://data.mendeley.com/public-files/datasets/j2hd2239dr/files/02ec5ae9-79f0-43c0-8e1f-085ae216b4bf/file_downloaded",
+    "sha256": "07d0096b6e3fcff78f94afa6d5aeffeeb2566f59902eccc03da209a3b6502720",
+    "bytes": 10306961,
+    "status": "downloaded",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "path": "data/raw/mimic_demo/edstays.csv.gz",
+    "source": "mimic_demo",
+    "url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/ed/edstays.csv.gz",
+    "sha256": "fc185cb111a70e9dfd8457c6e1da4f9366dee729e072282995dcd7045a5a3c52",
+    "bytes": 6258,
+    "status": "user_supplied_verified_demo",
+    "published_checksum_url": "https://physionet.org/files/mimic-iv-ed-demo/2.2/SHA256SUMS.txt",
+    "license": "Open Database License v1.0"
+  }
+]

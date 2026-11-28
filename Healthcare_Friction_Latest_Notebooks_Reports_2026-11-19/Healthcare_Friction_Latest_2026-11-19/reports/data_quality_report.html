@@ -1,0 +1,367 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Healthcare Friction quality report</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#203344;max-width:1180px;margin:40px auto;padding:0 24px}h1{font-size:29px}h2{color:#086972;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}th,td{padding:9px;border:1px solid #ced8df;text-align:left;vertical-align:top}th{background:#edf4f6}code{overflow-wrap:anywhere;background:#f0f3f5}a{color:#075ba1}@media print{body{font-size:11px}table{font-size:9px}tr{break-inside:avoid}}</style></head><body><h1>Healthcare Friction Observatory: current data quality report</h1>
+<p>Updated <strong>2026-11-19</strong> from the files available in this project. This revision supersedes the mixed-source v3 notebooks and reports for the current real-data-only requirement. It is an update of existing downloads, not a claim that newer publisher releases were collected.</p>
+<h2>Current scope</h2>
+<p>Exactly <strong>four observed-data sources</strong> are included. The MIMIC demo has now been incorporated into both the notebooks and reports. Full restricted MIMIC files are unavailable. Synthetic radiology, Synthea and emergency-simulation records are excluded from this package. HospitalOPD and PCR are treated according to their publishers' observational descriptions, not as independently audited hospital systems.</p>
+<table>
+<thead>
+<tr>
+<th>name</th>
+<th>source_rows</th>
+<th>row_unit</th>
+<th>nature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDC NHAMCS ED 2019-2022</td>
+<td>66573</td>
+<td>sampled ED visits</td>
+<td>observed_sampled_ed_visits</td>
+</tr>
+<tr>
+<td>PCR Lab Data</td>
+<td>317905</td>
+<td>event documents</td>
+<td>publisher_reported_anonymized_observational</td>
+</tr>
+<tr>
+<td>HospitalOPD v1</td>
+<td>62422</td>
+<td>wide source rows</td>
+<td>publisher_reported_anonymized_observational</td>
+</tr>
+<tr>
+<td>MIMIC-IV-ED Demo v2.2</td>
+<td>222</td>
+<td>ED visits</td>
+<td>real_deidentified_demo_subset</td>
+</tr>
+</tbody>
+</table>
+<h2>Findings and limitations</h2>
+<ul>
+<li>CDC: 66,573 sampled visits; 669 explicitly left before treatment completion; 2,283 distinct visits have at least one early-departure flag. Category counts overlap. These are unweighted sample descriptions, not national rates.</li>
+<li>PCR: 317,905 event documents; 50,309 accepted paired activity intervals. Long plate-validation waits identify a workflow delay; neither a cause nor a patient dropout outcome is established.</li>
+<li>HospitalOPD: 49,912 appointments. Malformed timestamps, ambiguous service linkage and limited pharmacy coverage prevent treating recorded stage counts as a treatment-completion funnel.</li>
+<li>MIMIC demo: 222 visits for 64 patients; 5 explicit early-departure dispositions; median total ED stay 350.5 minutes. Total stay is not waiting before a doctor.</li>
+</ul>
+<h2>Can the original questions be answered?</h2>
+<table>
+<thead>
+<tr>
+<th>question</th>
+<th>status</th>
+<th>evidence_limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Wait before seeing a doctor</td>
+<td>PARTIAL</td>
+<td>CDC reports first physician/APRN/PA contact; no verified doctor-only timestamp.</td>
+</tr>
+<tr>
+<td>2. Department with longest queue wait</td>
+<td>NOT ESTABLISHED</td>
+<td>No comparable linked department queue measurements for one real hospital.</td>
+</tr>
+<tr>
+<td>3. Laboratory bottleneck</td>
+<td>PARTIAL</td>
+<td>Observed named workflow delays; no evidence establishing staffing/equipment cause.</td>
+</tr>
+<tr>
+<td>4. Patients not completing treatment</td>
+<td>SUPPORTED WITH LIMITED SCOPE</td>
+<td>Explicit ED early departures in CDC and MIMIC demo; not a full hospital treatment funnel or later adherence.</td>
+</tr>
+<tr>
+<td>5. Enough staff/equipment</td>
+<td>NOT ESTABLISHED</td>
+<td>Missing linked real rosters/capacity and an agreed service target.</td>
+</tr>
+<tr>
+<td>6. Adding staff/equipment</td>
+<td>NOT ESTABLISHED</td>
+<td>No observed intervention or validated model based on adequate real inputs.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>All six original questions are not fully answered.</strong> More unrelated records do not establish one complete hospital journey or a real staffing intervention effect. No synthetic findings have been substituted for the missing evidence.</p>
+<h2>Quality checks</h2>
+<p>All 15 included raw files are hash-verified. CDC hashes establish local file integrity; they are not publisher signatures. PCR and MIMIC demo have checked published checksums. Raw data are preserved unchanged.</p>
+<p>The fresh preparation produced 172 aggregated checks. Hard structural/integrity failures: 0. Rules flagging source data for review: 27. Zero hard failures does <strong>not</strong> mean no data errors: OPD malformed/negative intervals and other issues remain explicitly flagged and excluded where necessary.</p>
+<table>
+<thead>
+<tr>
+<th>source</th>
+<th>rule</th>
+<th>severity</th>
+<th>affected</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019</td>
+<td>departure_flag_overlap</td>
+<td>flag</td>
+<td>15</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>wait_blank_minus9</td>
+<td>flag</td>
+<td>2648</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>wait_not_applicable_minus7</td>
+<td>flag</td>
+<td>464</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>departure_flag_overlap</td>
+<td>flag</td>
+<td>24</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>wait_blank_minus9</td>
+<td>flag</td>
+<td>1528</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>wait_not_applicable_minus7</td>
+<td>flag</td>
+<td>358</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>departure_flag_overlap</td>
+<td>flag</td>
+<td>22</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>wait_blank_minus9</td>
+<td>flag</td>
+<td>1887</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>wait_not_applicable_minus7</td>
+<td>flag</td>
+<td>450</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>departure_flag_overlap</td>
+<td>flag</td>
+<td>28</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>wait_blank_minus9</td>
+<td>flag</td>
+<td>2173</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>wait_not_applicable_minus7</td>
+<td>flag</td>
+<td>580</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>mimic_demo</td>
+<td>missing_hospital_admission_link</td>
+<td>flag</td>
+<td>50</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>duplicate_business_row_excluding_record_no</td>
+<td>flag</td>
+<td>4</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>60</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>imaging: start_before_appointment</td>
+<td>flag</td>
+<td>295</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>630</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: natural_id_multiple_visits</td>
+<td>flag</td>
+<td>606</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab: start_before_appointment</td>
+<td>flag</td>
+<td>457</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>lab_end_datetime: parse</td>
+<td>data_error</td>
+<td>4702</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>pharmacy: natural_id_multiple_payloads</td>
+<td>flag</td>
+<td>36</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription: end_before_start</td>
+<td>data_error</td>
+<td>52</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>opd</td>
+<td>prescription: start_before_appointment</td>
+<td>flag</td>
+<td>5</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>pcr</td>
+<td>activity_instances_without_unique_start_complete_pair</td>
+<td>flag</td>
+<td>33481</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>pcr</td>
+<td>duplicate_operational_payload</td>
+<td>flag</td>
+<td>197</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>pcr</td>
+<td>lifecycle_rows_without_activity_instance</td>
+<td>flag</td>
+<td>13344</td>
+<td>REVIEW</td>
+</tr>
+<tr>
+<td>pcr</td>
+<td>out_of_timestamp_order_adjacent</td>
+<td>flag</td>
+<td>50264</td>
+<td>REVIEW</td>
+</tr>
+</tbody>
+</table>
+<p>Four individual source reports contain full checks and interpretation. <code>prepared_data_dictionary_and_profile.csv</code> lists missingness for every prepared field; the raw profiles describe all selected source files. <code>independent_verification.json</code>, produced by notebook 02, checks source-to-output preservation and interval lineage separately from preparation. <code>notebook_execution.json</code>, written by the execution runner, records actual Jupyter-kernel execution results.</p>
+<h2>Prepared files</h2>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>rows</th>
+<th>columns</th>
+<th>compressed_mib</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mimic_demo_visits.csv.gz</td>
+<td>222</td>
+<td>16</td>
+<td>0.008</td>
+</tr>
+<tr>
+<td>nhamcs_visits.csv.gz</td>
+<td>66573</td>
+<td>45</td>
+<td>1.429</td>
+</tr>
+<tr>
+<td>opd_event_lineage.csv.gz</td>
+<td>148698</td>
+<td>5</td>
+<td>3.147</td>
+</tr>
+<tr>
+<td>opd_events.csv.gz</td>
+<td>123976</td>
+<td>22</td>
+<td>5.113</td>
+</tr>
+<tr>
+<td>opd_visits.csv.gz</td>
+<td>49912</td>
+<td>7</td>
+<td>0.732</td>
+</tr>
+<tr>
+<td>pcr_activity_intervals.csv.gz</td>
+<td>50309</td>
+<td>14</td>
+<td>2.628</td>
+</tr>
+<tr>
+<td>pcr_events.csv.gz</td>
+<td>317905</td>
+<td>12</td>
+<td>6.873</td>
+</tr>
+<tr>
+<td>pcr_processes.csv.gz</td>
+<td>6339</td>
+<td>13</td>
+<td>0.565</td>
+</tr>
+</tbody>
+</table>
+<p>These are separate source tables; no cross-source patient join or combined funnel is created. The PCR event stream and interval table represent the same source at different grains. The OPD event table contains deduplicated record variants with raw-row lineage. Source-prefixed keys keep populations distinct.</p>
+<h2>Deliverables and running them</h2>
+<ol>
+<li><code>notebooks/01_real_data_collection_and_exploration.ipynb</code> regenerates preparation and reports from included raw files for all four sources.</li>
+<li><code>notebooks/02_real_data_quality_and_coverage.ipynb</code> independently checks the prepared outputs and shows current quality and coverage.</li>
+<li>This report and the four source-specific reports are provided as Markdown and HTML. Dictionaries, audit CSVs, source URLs and hashes are included.</li>
+</ol>
+<p>Extract the complete ZIP first. Install requirements.txt if needed, then run notebook 01 followed by 02. The notebooks resolve the extracted package by its data/metadata/source_manifest.json file and do not depend on the earlier folders. In Colab, upload and extract the ZIP, then open the notebooks. Local Jupyter-kernel execution is checked; the Colab UI itself is not tested. Large CSV.gz files can be read directly with Pandas and chunksize=50000. No new download or credentialed login is required for the included data.</p>
+<h2>Attribution</h2>
+<p>CDC/NCHS: NHAMCS 2019–2022 public-use ED files. PCR: Greschner, Jan André (2024), PCR Lab Data, CC BY 4.0. HospitalOPD: batool, komal; Mehmood, Arshad; Zafar, Saad (2026), HospitalOPD v1, CC BY 4.0. MIMIC-IV-ED Demo v2.2: Johnson and colleagues (2023), Open Database License v1.0. Exact source URLs are in source_catalog.csv and data/metadata/source_manifest.json; the MIMIC file is the openly available demo, not restricted full-release data.</p></body></html>

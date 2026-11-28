@@ -1,0 +1,27 @@
+process_kind,activity,metric_semantics,paired_activities,median_minutes,mean_minutes,p95_minutes,max_minutes
+controller,Check for unfinished Plates,workflow_activity_elapsed_not_staff_busy_time,1712,0.00445,0.005554069314641745,0.005616666666666667,0.6383500000000001
+controller,Finish wellplate watcher,workflow_activity_elapsed_not_staff_busy_time,4,0.0033916666666666665,0.004245833333333333,0.006571666666666665,0.007116666666666666
+controller,Notify per wellplate subprocess,workflow_activity_elapsed_not_staff_busy_time,192,0.000475,0.0006105902777777777,0.0008299999999999992,0.0061333333333333335
+controller,Notify plain instance,workflow_activity_elapsed_not_staff_busy_time,192,0.0002666666666666667,0.0003030381944444444,0.00055,0.0020666666666666667
+controller,Receive finishids,workflow_activity_elapsed_not_staff_busy_time,185,257.1218666666667,541.7135372972973,1430.7861833333309,4430.14835
+controller,Sleep,workflow_activity_elapsed_not_staff_busy_time,1713,59.992066666666666,59.96483023934617,60.00711333333333,60.014466666666664
+controller,Spawn Single Wellplate,workflow_activity_elapsed_not_staff_busy_time,185,0.0039000000000000003,0.0044768468468468475,0.008329999999999988,0.029616666666666666
+sample,Callback timeout,workflow_activity_elapsed_not_staff_busy_time,5766,0.004733333333333333,0.011891218637992832,0.02165,0.33935
+sample,Export result,workflow_activity_elapsed_not_staff_busy_time,752,5.363475,119.72123825354609,665.5287008333333,2340.1801666666665
+sample,Export to EMS,workflow_activity_elapsed_not_staff_busy_time,798,4.573216666666667,121.86217458228906,665.5302283333333,2340.1796666666664
+sample,Match patient data,workflow_activity_elapsed_not_staff_busy_time,6006,0.105325,2.9217404428904428,0.3942583333333334,2641.3767666666668
+sample,Receive sample state,workflow_activity_elapsed_not_staff_busy_time,5993,0.35988333333333333,7.730708729629011,53.27576666666666,154.74093333333334
+sample,Send notification,workflow_activity_elapsed_not_staff_busy_time,1229,0.0031333333333333335,0.0033450637374559263,0.004859999999999998,0.007
+sample,Wait for plate validation,workflow_wait_elapsed_not_patient_queue,6081,165.11291666666665,217.5231909280272,496.2550166666667,5301.097133333333
+sample,timeout,workflow_activity_elapsed_not_staff_busy_time,5731,174.84713333333332,303.6061503373466,1146.0679333333333,2852.8116833333333
+wellplate,Abandon spawned sample,workflow_activity_elapsed_not_staff_busy_time,49,0.0003,0.00031768707482993195,0.0004766666666666666,0.00055
+wellplate,Delete: Wait for sample,workflow_activity_elapsed_not_staff_busy_time,167,0.0008,0.0015107784431137726,0.004618333333333333,0.030616666666666667
+wellplate,Delete: Wait for sample delete,workflow_activity_elapsed_not_staff_busy_time,167,0.0006833333333333333,0.0007000998003992016,0.0008333333333333334,0.00125
+wellplate,Import EPS File,workflow_activity_elapsed_not_staff_busy_time,164,154.99644166666667,226.2821786585366,508.8226008333333,992.3096333333334
+wellplate,Send plate validation,workflow_activity_elapsed_not_staff_busy_time,163,0.0070999999999999995,0.009533026584867075,0.023043333333333336,0.04301666666666667
+wellplate,Spawn per sample flow,workflow_activity_elapsed_not_staff_busy_time,6166,0.0033833333333333337,0.0034069223699859444,0.003816666666666667,0.005166666666666667
+wellplate,Stopping spawned sample,workflow_activity_elapsed_not_staff_busy_time,49,0.00016666666666666666,0.0003105442176870748,0.0004199999999999998,0.0053
+wellplate,Validate plate,workflow_activity_elapsed_not_staff_busy_time,163,4.124533333333334,5.350005828220859,12.542835000000007,50.97548333333334
+wellplate,Wait for finished plate,workflow_wait_elapsed_not_patient_queue,166,6.228191666666667,10.767023092369477,28.695083333333333,254.9779333333333
+wellplate,Wait for sample,workflow_wait_elapsed_not_patient_queue,6303,0.14358333333333334,0.24272662488761965,0.47433,43.4571
+wellplate,Wait for sample delete ,workflow_wait_elapsed_not_patient_queue,213,5.163783333333333,8.361807668231611,22.83351666666663,254.98446666666666

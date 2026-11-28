@@ -1,0 +1,92 @@
+[
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2019/ED2019-stata.zip",
+    "bytes": 2737522,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2019/ed2019.do",
+    "bytes": 290627,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2019/documentation.pdf",
+    "bytes": 1792911,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2020/ed2020-stata.zip",
+    "bytes": 2120650,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2020/ed2020.do",
+    "bytes": 294382,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2020/documentation.pdf",
+    "bytes": 1872639,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2021/ed2021-stata.zip",
+    "bytes": 4641221,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2021/ed2021.do",
+    "bytes": 289783,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2021/documentation.pdf",
+    "bytes": 2041043,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2022/ed2022-stata.zip",
+    "bytes": 2311045,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2022/ed2022.do",
+    "bytes": 290097,
+    "hash_matched": true
+  },
+  {
+    "source": "nhamcs",
+    "path": "data/raw/nhamcs/2022/documentation.pdf",
+    "bytes": 2646922,
+    "hash_matched": true
+  },
+  {
+    "source": "pcr",
+    "path": "data/raw/pcr/PCR_Lab_Data.zip",
+    "bytes": 31785077,
+    "hash_matched": true
+  },
+  {
+    "source": "opd",
+    "path": "data/raw/opd/HospitalOPD-noname.csv",
+    "bytes": 10306961,
+    "hash_matched": true
+  },
+  {
+    "source": "mimic_demo",
+    "path": "data/raw/mimic_demo/edstays.csv.gz",
+    "bytes": 6258,
+    "hash_matched": true
+  }
+]

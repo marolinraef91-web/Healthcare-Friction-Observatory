@@ -1,0 +1,5 @@
+source,name,nature,source_rows,row_unit,url
+nhamcs,CDC NHAMCS ED 2019-2022,observed_sampled_ed_visits,66573,sampled ED visits,https://www.cdc.gov/nchs/nhamcs/documentation/index.html
+pcr,PCR Lab Data,publisher_reported_anonymized_observational,317905,event documents,https://zenodo.org/records/11617408
+opd,HospitalOPD v1,publisher_reported_anonymized_observational,62422,wide source rows,https://data.mendeley.com/datasets/j2hd2239dr/1
+mimic_demo,MIMIC-IV-ED Demo v2.2,real_deidentified_demo_subset,222,ED visits,https://physionet.org/content/mimic-iv-ed-demo/2.2/

@@ -1,0 +1,24 @@
+{
+  "snapshot_date": "2026-11-19",
+  "source_count": 4,
+  "sources": [
+    "nhamcs",
+    "pcr",
+    "opd",
+    "mimic_demo"
+  ],
+  "synthetic_sources_included": false,
+  "full_mimic_available": false,
+  "nhamcs_visits": 66573,
+  "nhamcs_early_departure_union": 2283,
+  "nhamcs_lbtc": 669,
+  "pcr_event_documents": 317905,
+  "pcr_paired_intervals": 50309,
+  "opd_appointments": 49912,
+  "mimic_demo_visits": 222,
+  "validation_rules": 172,
+  "hard_integrity_failures": 0,
+  "data_quality_rules_flagging_records": 27,
+  "all_six_questions_fully_answerable": false,
+  "generated_at_utc": "2026-11-19T17:05:42.226688+00:00"
+}

@@ -1,0 +1,6 @@
+stage,recorded_appointments,all_appointments,recorded_pct
+appointment,49912,49912,100.0
+prescription,49912,49912,100.0
+lab,6370,49912,12.762461933002085
+imaging,5323,49912,10.664769995191538
+pharmacy,108,49912,0.21638083026125982
