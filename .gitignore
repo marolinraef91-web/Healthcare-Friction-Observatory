@@ -1,0 +1,5 @@
+*.parquet
+.env
+*.key
+*.pem
+secrets.*
