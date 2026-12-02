@@ -28,7 +28,7 @@ flowchart LR
 
     LOCAL -->|git push| GH
     LOCAL -->|"upload_azure.py, connection string from env var"| AZ
-    CT -->|"external stage, SAS token Read and List"| SN
+    CT -->|"external stage, storage integration (Azure AD)"| SN
     MAIN -.->|clone| SN
 ```
 
@@ -48,8 +48,10 @@ flowchart LR
 
 - `AZURE_STORAGE_CONNECTION_STRING` is an environment variable in the current
   terminal session. It is never committed or shared.
-- Other users receive a SAS token with Read and List permission and an expiry,
-  not the account key.
+- Snowflake reads the container through a storage integration (Azure AD
+  consent and the role Storage Blob Data Reader), so no key is stored in SQL.
+  For any other user, a SAS token with Read and List permission and an expiry
+  is used instead of the account key.
 - The repository is private; collaborators are added in Settings.
 
 ## Not deployed

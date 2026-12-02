@@ -168,7 +168,7 @@ flowchart LR
     LP -->|git push| BR
     MAIN -->|clone| LP
     LP -->|upload script| ST
-    ST -->|external stage, SAS token| SN
+    ST -->|external stage, storage integration| SN
     SN -->|connection| PBD
     PBD -->|publish or share file| PBS
 ```
@@ -225,5 +225,5 @@ The data structures are described by the ERD (Person 3) and by
 
 ## 8. Status
 
-Persons 1 and 2: done. Person 3: in progress. Persons 4, 5, 6: not started
-(2 December 2026). Update this file when their work is delivered.
+Persons 1 and 2: done. Persons 3, 4 and 5: delivered (see `bug_report.md` for
+open fixes). Person 6: not received yet (3 December 2026). Update this file when their work is delivered.

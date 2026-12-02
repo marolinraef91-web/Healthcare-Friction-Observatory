@@ -21,7 +21,8 @@ flowchart LR
     A & C & E --> F[upload_azure.py]
     F --> G[(Azure Storage<br/>ADLS Gen2)]
     A & C & E --> H[build_catalog.py<br/>docs/data_catalog.md]
-    G --> I[Next step: Snowflake<br/>load from storage]
+    G --> I[Snowflake DW and MART<br/>Person 3]
+    I --> J[Analytics, simulation, dashboard<br/>Persons 4 to 6]
 ```
 
 | Layer | Folder | Content |
@@ -118,6 +119,28 @@ public (only if the data may be shared), use a token, or upload with
 `upload_azure.py` from a local clone. `data/processed` is not committed because
 `run_pipeline.py` regenerates it in seconds.
 
+## Loading into Snowflake (Person 3)
+
+Snowflake reads the `curated/` folder of the Azure container through a *storage
+integration* (Azure AD consent plus the role *Storage Blob Data Reader*), so no key
+or token is stored in the SQL. The script `snowflake_load.sql` (in the Person 3
+branch) creates the schemas `STAGING`, `DW` and `MART`, loads the 15 curated tables
+with `COPY INTO ... MATCH_BY_COLUMN_NAME`, and builds `DIM_HOUR` and `DIM_DATE`
+inside Snowflake (the Python ETL does not produce them). After a load, compare the
+row counts with `docs/data_catalog.md`.
+
+## Rest of the project
+
+| Part | Where | Note |
+|---|---|---|
+| Person 3: ERD, Snowflake | `feature/person3-snowflake` | See `docs/bug_report.md`, issue 17 |
+| Person 4: analytics, KPIs | `feature/person4-analytics` | See `docs/bug_report.md`, issue 18 |
+| Person 5: simulation | `feature/person5-simulation` | Synthetic assumptions, issue 19 |
+| Person 6: Power BI | not received yet | |
+
+Project-level documents (roles, plan, UML, architecture, test plan, bug report) are
+in `docs/`; start with `docs/project_documentation.md`.
+
 ## Which questions the data can answer
 
 | Question | Status |
@@ -136,6 +159,6 @@ src/        common.py, etl_*.py, build_curated.py, run_pipeline.py,
             upload_azure.py, make_synapse_sql.py, build_catalog.py
 tests/      unit tests plus real-data checks (skipped if data is absent)
 data/       raw / curated (committed); processed (git-ignored)
-docs/       data catalog (md, json) and Synapse SQL
+docs/       data catalog, Synapse SQL, test plan, bug report, project documents and diagrams
 notebooks/  exploration notebooks
 ```

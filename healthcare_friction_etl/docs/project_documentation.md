@@ -11,9 +11,9 @@ user manual for the data pipeline. Status as of 2 December 2026.
 |---|---|---|---|---|---|
 | 1 | Data Collection & Exploration | Find, download and understand the data sources; profile them | Exploration notebooks, Data Dictionary, Data Quality Report | Python, Pandas, NumPy, Google Colab | Done |
 | 2 | Data Engineering & ETL | Build the pipeline: clean, transform, Raw / Processed / Curated layers, cloud upload, data catalog, pipeline documentation | ETL code, layer structure, cloud storage, data catalog, tests | Python, Pandas, PyArrow, Pytest, Azure Storage | Done |
-| 3 | Database & Snowflake | ERD, fact and dimension tables, Snowflake database and schemas, load data, validation queries | ERD, SQL scripts, Snowflake warehouse | Snowflake, SQL | In progress |
-| 4 | Data Analytics & KPIs | Waiting times, patient journey, bottlenecks, length of stay, results and recommendations | Analysis notebook, SQL queries, KPI results | Python, Pandas, SQL, Matplotlib | Not started |
-| 5 | Simulation & What-if | Queue simulation, effect of more staff, appointment redistribution, scenario comparison | Simulation code, scenario comparison, results | Python, SimPy, Pandas, Matplotlib | Not started |
+| 3 | Database & Snowflake | ERD, fact and dimension tables, Snowflake database and schemas, load data, validation queries | ERD, SQL scripts, Snowflake warehouse | Snowflake, SQL | Delivered; open points in `bug_report.md` (issues 17 and 18) |
+| 4 | Data Analytics & KPIs | Waiting times, patient journey, bottlenecks, length of stay, results and recommendations | Analysis notebook, SQL queries, KPI results | Python, Pandas, SQL, Matplotlib | Delivered; ED KPIs missing, see `bug_report.md` (issue 18) |
+| 5 | Simulation & What-if | Queue simulation, effect of more staff, appointment redistribution, scenario comparison | Simulation code, scenario comparison, results | Python, SimPy, Pandas, Matplotlib | Delivered; synthetic assumptions, see `bug_report.md` (issue 19) |
 | 6 | Power BI Dashboard & Integration | Dashboard, KPIs and charts, simulation results, integration testing | Dashboard, integration, screenshots | Power BI, Power Query, DAX | Not started |
 
 Dependencies: 1 feeds 2; 2 feeds 3, 4, 5; 3 and 4 feed 6; 5 feeds 6. Persons 4, 5
@@ -116,7 +116,7 @@ diseases or evaluate treatment.
 | Reproducibility | Re-running gives the same output with no duplicates | Target folder is wiped before writing |
 | Performance | Full pipeline on a laptop in seconds | About 6 seconds |
 | Quality | Tests pass before delivery | 34 tests pass |
-| Security | No key or password in the repository | `.gitignore`, environment variable, SAS tokens |
+| Security | No key or password in the repository | `.gitignore`, environment variable, storage integration, SAS tokens |
 | Portability | Runs on Windows with Python 3.13 | `requirements.txt` |
 | Maintainability | One script per source, shared helpers, documented rules | `src/`, `README.md` |
 | Privacy | No cross-source patient linkage; sources are de-identified | README rule |
@@ -131,8 +131,8 @@ diseases or evaluate treatment.
 | R2 | Poor data quality (sentinel codes, mixed date formats, unreadable end times) | High | Medium | Null plus status, flags, never guess, tests | Mitigated |
 | R3 | Joining unrelated sources by patient gives false results | Medium | High | Sources kept separate by design | Mitigated |
 | R4 | Cloud restrictions on the student subscription | High | Medium | Allowed region for storage; Python data catalog replaces Synapse | Occurred, workaround in place |
-| R5 | Credential leak (storage key shared in chat) | Medium | High | Rotate or delete the old account, environment variable only, SAS token for sharing | Occurred, handled |
-| R6 | Deadline pressure; Persons 4, 5, 6 start late | High | High | Curated tables on GitHub so they can start now; clear task split | Open |
+| R5 | Credential leak (storage key shared in chat) | Medium | High | Rotate or delete the old account, environment variable only, storage integration or SAS token for sharing | Occurred, handled |
+| R6 | Deadline pressure; Persons 4, 5, 6 start late | High | High | Curated tables on GitHub so they can start now; clear task split | Occurred; Persons 3 to 5 delivered, Person 6 pending |
 | R7 | Private repository blocks tools that download by URL | Medium | Medium | Add collaborators, token, or upload from a local clone | Open |
 | R8 | Large generated data bloats the repository | Low | Medium | Only `raw` and `curated` committed (about 24 MB); `processed` regenerated | Mitigated |
 | R9 | Data cannot answer questions 2, 5, 6 | High | Medium | State it plainly; simulation clearly labelled as assumptions | Accepted |

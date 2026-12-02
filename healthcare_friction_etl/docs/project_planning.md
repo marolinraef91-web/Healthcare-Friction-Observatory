@@ -106,9 +106,9 @@ gantt
     Pipeline documentation and diagrams on GitHub   :milestone, c3, 2026-12-02, 0d
 
     section Remaining (proposed)
-    Warehouse and ERD, Person 3                     :active, r1, 2026-12-02, 2d
-    Analysis and KPIs, Person 4                     :r2, 2026-12-02, 2d
-    Simulation, Person 5                            :r3, 2026-12-02, 2d
+    Warehouse and ERD, Person 3 (delivered)         :done, r1, 2026-12-02, 1d
+    Analysis and KPIs, Person 4 (fixes open)        :active, r2, 2026-12-02, 2d
+    Simulation, Person 5 (delivered)                :done, r3, 2026-12-02, 1d
     Dashboard and integration, Person 6             :r4, 2026-12-03, 2d
     Final presentation, user manual, status update  :crit, r5, 2026-12-03, 2d
 ```
@@ -155,7 +155,7 @@ Indicators of whether the project succeeded, not of hospital performance.
 | Re-run creates duplicates | Never | Never (target folder is wiped first) |
 | Files uploaded to cloud storage | 40 | 40 |
 | Secrets committed to the repository | 0 | 0 |
-| Parts delivered | 6 of 6 | 2 done, 1 in progress, 3 not started |
+| Parts delivered | 6 of 6 | 5 delivered (Persons 1 to 5), Person 6 pending; Persons 3 and 4 have open fixes |
 | Guideline deliverables covered | All applicable | See `project_documentation.md` and this file; ERD, wireframes, user manual and presentation pending |
 | Project questions answered or honestly marked not established | 6 of 6 | 6 of 6 (3 supported or partial, 3 marked not established) |
 | Work delivered by the final deadline | 4 December 2026 | In progress |
