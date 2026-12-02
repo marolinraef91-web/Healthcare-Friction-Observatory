@@ -133,14 +133,14 @@ flowchart TD
 
 ## 4. Status
 
-| Part | Status (2 December 2026) |
+| Part | Status (3 December 2026) |
 |---|---|
 | Person 1: Data Collection & Exploration | Done |
 | Person 2: Data Engineering & ETL | Done |
-| Person 3: Database & Snowflake | In progress |
-| Person 4: Data Analytics & KPIs | Not started |
-| Person 5: Simulation & What-if | Not started |
-| Person 6: Power BI Dashboard & Integration | Not started |
+| Person 3: Database & Snowflake | Delivered (SQL load script and ERD) |
+| Person 4: Data Analytics & KPIs | Delivered, needs fixes (ED KPIs missing) |
+| Person 5: Simulation & What-if | Delivered (synthetic assumptions) |
+| Person 6: Power BI Dashboard & Integration | Not received yet |
 
 Update this table, and the details of Persons 3 to 6 in the diagrams, when their
 work is delivered.
