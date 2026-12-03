@@ -1,0 +1,17 @@
+DOMAIN,KPI,VALUE,UNIT,NOTE
+ED (NHAMCS),Visits,66573,visits,"Unweighted sample, not a national rate"
+ED (NHAMCS),Visits with a valid wait,56485,visits,WAIT_STATUS = reported
+ED (NHAMCS),Median wait to first provider contact,14.0,minutes,"Physician/APRN/PA, not doctor-only"
+ED (NHAMCS),P90 wait,83.0,minutes,Same definition
+ED (NHAMCS),Median length of visit,178.0,minutes,"Visit length, not waiting"
+ED (NHAMCS),Early departure,3.43,% of visits,Any early-departure flag
+ED (MIMIC demo),Visits,222,visits,Demo subset; no wait time recorded
+ED (MIMIC demo),Median total ED stay,350.5,minutes,"Total stay, not waiting"
+OPD,lab: median / P90,126.0 / 503.0,minutes,12156 recorded intervals; not a verified queue wait
+OPD,imaging: median / P90,3.0 / 9.0,minutes,5026 recorded intervals; not a verified queue wait
+OPD,prescription: median / P90,0.0 / 7.0,minutes,50501 recorded intervals; not a verified queue wait
+OPD,pharmacy: median / P90,1.0 / 2.0,minutes,226 recorded intervals; not a verified queue wait
+LAB,Wait for plate validation: median / P90,165.11 / 426.91,minutes,6081 intervals; explicit wait activity
+LAB,Wait for finished plate: median / P90,6.23 / 20.38,minutes,166 intervals; explicit wait activity
+LAB,Wait for sample delete: median / P90,5.16 / 17.12,minutes,213 intervals; explicit wait activity
+LAB,Wait for sample: median / P90,0.14 / 0.32,minutes,6303 intervals; explicit wait activity

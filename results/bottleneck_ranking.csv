@@ -1,0 +1,9 @@
+domain,step,intervals,median,p90
+OPD stage (recorded interval),lab,12156.0,126.0,503.0
+Lab explicit wait activity,Wait for plate validation,6081.0,165.11,426.91
+Lab explicit wait activity,Wait for finished plate,166.0,6.23,20.38
+Lab explicit wait activity,Wait for sample delete,213.0,5.16,17.12
+OPD stage (recorded interval),imaging,5026.0,3.0,9.0
+OPD stage (recorded interval),prescription,50501.0,0.0,7.0
+OPD stage (recorded interval),pharmacy,226.0,1.0,2.0
+Lab explicit wait activity,Wait for sample,6303.0,0.14,0.32
