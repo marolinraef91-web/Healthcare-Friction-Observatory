@@ -1,0 +1,15 @@
+# Patient-level exports stay local (any data/ folder in the project)
+**/data/*.csv
+
+# Secrets and keys
+.env
+*.pem
+
+# Python and notebooks
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated processed layer (rebuilt by the ETL)
+healthcare_friction_etl/data/processed/
