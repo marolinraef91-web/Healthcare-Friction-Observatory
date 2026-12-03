@@ -156,7 +156,7 @@ Indicators of whether the project succeeded, not of hospital performance.
 | Files uploaded to cloud storage | 40 | 40 |
 | Secrets committed to the repository | 0 | 0 |
 | Parts delivered | 6 of 6 | 5 delivered (Persons 1 to 5), Person 6 pending; Persons 3 and 4 have open fixes |
-| Guideline deliverables covered | All applicable | See `project_documentation.md` and this file; ERD, wireframes, user manual and presentation pending |
+| Guideline deliverables covered | All applicable | See `project_documentation.md` and this file; ERD, wireframes and presentation pending; user manual in `user_manual.md` |
 | Project questions answered or honestly marked not established | 6 of 6 | 6 of 6 (3 supported or partial, 3 marked not established) |
 | Work delivered by the final deadline | 4 December 2026 | In progress |
 

@@ -138,7 +138,7 @@ flowchart TD
 | Person 1: Data Collection & Exploration | Done |
 | Person 2: Data Engineering & ETL | Done |
 | Person 3: Database & Snowflake | Delivered (SQL load script and ERD) |
-| Person 4: Data Analytics & KPIs | Delivered, needs fixes (ED KPIs missing) |
+| Person 4: Data Analytics & KPIs | Fixed version prepared; Snowflake cross-check pending |
 | Person 5: Simulation & What-if | Delivered (synthetic assumptions) |
 | Person 6: Power BI Dashboard & Integration | Not received yet |
 
