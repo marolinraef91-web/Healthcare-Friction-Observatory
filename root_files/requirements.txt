@@ -1,9 +1,0 @@
-# Project-wide Python packages (all six parts).
-# The ETL package also keeps its own list in healthcare_friction_etl/requirements.txt.
-pandas>=1.5
-numpy>=1.23
-pyarrow>=14
-matplotlib>=3.6
-simpy>=4.1,<5
-pytest>=7
-jupyter
