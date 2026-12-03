@@ -1,5 +1,4 @@
-*.parquet
+data/*.csv
 .env
-*.key
-*.pem
-secrets.*
+.ipynb_checkpoints/
+__pycache__/

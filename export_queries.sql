@@ -1,0 +1,17 @@
+-- Export result as data/ed.csv
+SELECT * FROM HEALTHCARE_FRICTION_DB.DW.FACT_ED_VISITS;
+
+-- Export result as data/opd.csv
+SELECT * FROM HEALTHCARE_FRICTION_DB.DW.FACT_OPD_STAGE_INTERVALS;
+
+-- Export result as data/lab.csv
+SELECT * FROM HEALTHCARE_FRICTION_DB.DW.FACT_LAB_ACTIVITY_INTERVALS;
+
+-- Export result as data/coverage.csv
+SELECT * FROM HEALTHCARE_FRICTION_DB.MART.KPI_OPD_COVERAGE;
+
+-- Export result as data/questions.csv
+SELECT * FROM HEALTHCARE_FRICTION_DB.MART.QUESTION_COVERAGE;
+
+-- Export result as data/sources.csv
+SELECT * FROM HEALTHCARE_FRICTION_DB.DW.DIM_SOURCE;
