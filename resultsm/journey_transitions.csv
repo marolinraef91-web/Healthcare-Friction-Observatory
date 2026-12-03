@@ -1,0 +1,12 @@
+STAGE,NEXT_STAGE,transitions,median_gap_min,p90_gap_min
+prescription,imaging,2693,37.0,120.8
+prescription,lab,1544,18.0,62.0
+imaging,prescription,1452,25.0,71.0
+prescription,prescription,525,17.0,1470.6
+imaging,lab,109,22.0,52.2
+lab,imaging,94,70.5,4292.7
+lab,prescription,87,40.0,218.6
+imaging,imaging,59,11.0,65.2
+prescription,pharmacy,28,6.0,32.0
+lab,lab,21,62.0,423.0
+pharmacy,imaging,1,245.0,245.0

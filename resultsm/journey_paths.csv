@@ -1,0 +1,51 @@
+observed_path,appointments,pct_of_clean_appointments,stage_types
+prescription,40704,86.87,1
+prescription > imaging,2470,5.27,2
+prescription > lab,1383,2.95,2
+imaging > prescription,1336,2.85,2
+prescription > prescription,440,0.94,1
+prescription > imaging > lab,97,0.21,3
+prescription > lab > imaging,79,0.17,3
+lab > prescription,65,0.14,2
+prescription > imaging > imaging,36,0.08,2
+imaging > prescription > lab,32,0.07,3
+prescription > imaging > prescription,31,0.07,2
+prescription > prescription > imaging,29,0.06,2
+prescription > pharmacy,27,0.06,2
+imaging > imaging > prescription,17,0.04,2
+prescription > lab > lab,17,0.04,2
+imaging > prescription > prescription,13,0.03,2
+prescription > prescription > lab,12,0.03,2
+prescription > prescription > prescription,10,0.02,1
+imaging > prescription > imaging,6,0.01,2
+lab > prescription > imaging,6,0.01,3
+imaging > lab > prescription,4,0.01,3
+prescription > lab > prescription,4,0.01,2
+lab > imaging > prescription,4,0.01,3
+prescription > lab > lab > imaging,3,0.01,3
+prescription > imaging > imaging > lab,3,0.01,3
+imaging,2,0.0,1
+prescription > lab > prescription > imaging,2,0.0,3
+prescription > imaging > prescription > imaging,2,0.0,2
+lab > imaging > prescription > lab,2,0.0,3
+prescription > lab > imaging > prescription,2,0.0,3
+prescription > imaging > prescription > prescription,1,0.0,2
+prescription > prescription > imaging > prescription,1,0.0,2
+prescription > prescription > imaging > imaging,1,0.0,2
+lab,1,0.0,1
+lab > imaging > prescription > prescription,1,0.0,3
+lab > prescription > prescription,1,0.0,2
+imaging > prescription > prescription > lab,1,0.0,3
+prescription > lab > lab > prescription,1,0.0,2
+prescription > imaging > imaging > prescription,1,0.0,2
+prescription > imaging > prescription > lab > prescription,1,0.0,3
+prescription > pharmacy > imaging,1,0.0,3
+prescription > prescription > prescription > imaging > lab,1,0.0,3
+prescription > lab > imaging > lab,1,0.0,3
+prescription > lab > imaging > imaging,1,0.0,3
+lab > prescription > lab,1,0.0,2
+prescription > lab > prescription > prescription,1,0.0,2
+prescription > imaging > lab > prescription,1,0.0,3
+prescription > prescription > lab > imaging,1,0.0,3
+prescription > prescription > imaging > lab,1,0.0,3
+imaging > prescription > imaging > lab,1,0.0,3

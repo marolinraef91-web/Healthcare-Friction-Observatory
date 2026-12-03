@@ -1,0 +1,8 @@
+query,result_file,groups_sql,groups_notebook,groups_only_in_sql,groups_only_in_notebook,values_compared,values_different,largest_difference,status
+1 ED by source,ed_by_source.csv,2,2,0,0,20,0,0.004957,MATCH
+2 ED by year,ed_by_year.csv,4,4,0,0,40,0,0.004232,MATCH
+3 ED by triage group,ed_by_triage_group.csv,8,8,0,0,80,0,0.004828,MATCH
+4 ED by arrival hour,ed_by_arrival_hour.csv,24,24,0,0,240,0,0.004797,MATCH
+5 OPD by stage,opd_stage_summary.csv,4,4,0,0,20,0,0.004752,MATCH
+6 LAB by activity,lab_activity_summary.csv,26,26,0,0,130,0,0.004983,MATCH
+7 LAB waits by hour,lab_explicit_wait_by_hour.csv,16,16,0,0,80,0,0.004967,MATCH
