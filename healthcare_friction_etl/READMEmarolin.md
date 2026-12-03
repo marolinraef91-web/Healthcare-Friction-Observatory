@@ -162,3 +162,89 @@ data/       raw / curated (committed); processed (git-ignored)
 docs/       data catalog, Synapse SQL, test plan, bug report, project documents and diagrams
 notebooks/  exploration notebooks
 ```
+
+## Deployment & Execution — environment and installation
+
+### System requirements
+
+- **Hardware:** ordinary laptop/desktop; 8 GB RAM and at least 1 GB free working disk space recommended for the documented input and generated Parquet layers. No GPU required. These are recommended development resources, not benchmarked minimums.
+- **Software:** Python 3.10+ recommended, pip, Git (for repository access), and dependencies from `requirements.txt`. A terminal such as PowerShell is sufficient. Jupyter is optional for exploration notebooks.
+- **Cloud dependencies:** internet access and authorized Azure Storage/ADLS Gen2 access for upload. Snowflake access is required for the downstream warehouse, not for local ETL or catalog generation.
+
+### Installation steps
+
+Obtain the authorized repository clone or source package and open the ETL directory (the folder containing `src/` and `requirements.txt`). On Windows PowerShell:
+
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+On macOS/Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`. If PowerShell prevents activation, use `.venv\Scripts\python.exe` directly instead of `python` in the commands.
+
+### Configuration instructions
+
+| Configuration | Value or action |
+|---|---|
+| Input directory | `data/raw/` — Step 1 prepared tables, as received |
+| Processed directory | `data/processed/` — regenerated intermediate Parquet tables |
+| Curated directory | `data/curated/` — 15 analysis-ready tables |
+| Catalog | `docs/data_catalog.md` and `docs/data_catalog.json` |
+| Azure container | `healthcare-friction` |
+| Azure authentication | Set `AZURE_STORAGE_CONNECTION_STRING` privately in the current terminal; never commit it |
+| Snowflake integration | Person 3 configures storage integration and read access to the Azure curated layer |
+
+No cloud credentials are required for the local pipeline. Follow the existing **Cloud storage (Azure)** section for the actual upload procedure. Re-running the pipeline replaces generated table folders; re-uploading replaces the matching cloud copies. Confirm destinations before executing.
+
+### Execution guide
+
+Run from the ETL directory:
+
+```powershell
+python -m pytest
+python src/run_pipeline.py
+python src/build_catalog.py
+```
+
+The original project documentation reports 34 tests and approximately 6 seconds for the local pipeline in its documented environment; runtime and test availability can differ by machine and input availability. Check the actual test output for failures or skips.
+
+After local validation, for authorized Azure publication:
+
+```powershell
+$env:AZURE_STORAGE_CONNECTION_STRING = "<connection string>"
+python src/upload_azure.py --container healthcare-friction --dry-run
+```
+
+Review the preview, then run the authorized upload:
+
+```powershell
+python src/upload_azure.py --container healthcare-friction
+```
+
+The downstream Snowflake owner loads the curated data via the storage integration and validates row counts against the catalog. The Synapse workspace deployment was blocked by the subscription limitations documented above; do not treat generated Synapse SQL as a deployed workspace.
+
+### API documentation
+
+No custom REST/GraphQL API is documented for this ETL component. Its interfaces are the command-line scripts, Parquet tables, catalog files and Azure SDK. The upload command accepts the documented `--container` and `--dry-run` options. Azure SDK authentication uses the environment variable above; no project-owned API endpoint is exposed.
+
+### Executable files & deployment link
+
+| Deliverable | Status |
+|---|---|
+| Executable source | `src/run_pipeline.py`, `src/build_catalog.py`, `src/upload_azure.py` and source-specific ETL scripts |
+| Compiled/packaged `.exe`, `.jar`, `.apk` | Not supplied; Python source execution is the documented delivery method |
+| Cloud data deployment | Azure ADLS Gen2 upload workflow documented; verified account/container access URL not supplied |
+| Synapse deployment | Not completed due to documented subscription restrictions |
+| Deployed web/mobile application | Not applicable to this ETL component; no hosted application URL supplied |
+
+The private GitHub repository and Azure storage account require authorized access. No public deployment URL is provided in the source README. Obtain the actual approved access link from the team administrator if required; never include account keys in documentation.
+
+### Troubleshooting
+
+- Missing input files: obtain the Step 1 handoff and confirm paths under `data/raw/`.
+- Dependency errors: activate the intended virtual environment and reinstall requirements.
+- Failed quality checks: inspect the source-specific error; do not bypass validation or silently discard records.
+- Upload/authentication failures: check the target account, container, environment variable and permissions without exposing secrets.
+- Missing downstream tables: confirm the Azure curated upload and Snowflake stage configuration before repeating any load.
