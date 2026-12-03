@@ -1,0 +1,27 @@
+ACTIVITY,is_explicit_wait_activity,intervals,mean,median,p90,p95
+Receive finishids,False,185.0,541.71,257.12,1170.27,1430.79
+Export result,False,752.0,119.72,5.36,487.72,665.53
+Export to EMS,False,798.0,121.86,4.57,487.71,665.53
+Import EPS File,False,164.0,226.28,155.0,479.97,508.82
+Wait for plate validation,True,6081.0,217.52,165.11,426.91,496.26
+timeout,False,5731.0,303.61,174.85,420.85,1146.07
+Sleep,False,1713.0,59.96,59.99,60.01,60.01
+Receive sample state,False,5993.0,7.73,0.36,21.58,53.28
+Wait for finished plate,True,166.0,10.77,6.23,20.38,28.7
+Wait for sample delete,True,213.0,8.36,5.16,17.12,22.83
+Validate plate,False,163.0,5.35,4.12,9.01,12.54
+Wait for sample,True,6303.0,0.24,0.14,0.32,0.47
+Match patient data,False,6006.0,2.92,0.11,0.26,0.39
+Send plate validation,False,163.0,0.01,0.01,0.02,0.02
+Callback timeout,False,5766.0,0.01,0.0,0.02,0.02
+Finish wellplate watcher,False,4.0,0.0,0.0,0.01,0.01
+Check for unfinished Plates,False,1712.0,0.01,0.0,0.01,0.01
+Spawn Single Wellplate,False,185.0,0.0,0.0,0.01,0.01
+Send notification,False,1229.0,0.0,0.0,0.0,0.0
+Delete: Wait for sample,False,167.0,0.0,0.0,0.0,0.0
+Spawn per sample flow,False,6166.0,0.0,0.0,0.0,0.0
+Delete: Wait for sample delete,False,167.0,0.0,0.0,0.0,0.0
+Notify per wellplate subprocess,False,192.0,0.0,0.0,0.0,0.0
+Notify plain instance,False,192.0,0.0,0.0,0.0,0.0
+Abandon spawned sample,False,49.0,0.0,0.0,0.0,0.0
+Stopping spawned sample,False,49.0,0.0,0.0,0.0,0.0

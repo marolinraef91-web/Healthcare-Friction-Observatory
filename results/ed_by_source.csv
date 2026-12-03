@@ -1,0 +1,3 @@
+SOURCE_SYSTEM,visits,early_departures,early_departure_pct,wait_n_valid,wait_mean,wait_median,wait_p90,wait_p95,los_mean,los_median
+mimic_demo,222,5,2.25,0.0,,,,,485.78,350.5
+nhamcs,66573,2283,3.43,56485.0,34.09,14.0,83.0,136.0,272.69,178.0
