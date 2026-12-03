@@ -171,7 +171,7 @@ different populations and are **never joined by patient**.
 | VS Code underlines imports in yellow | Editor not using `.venv`, and `src` not on its path | Select the `.venv` interpreter and add `"python.analysis.extraPaths": ["src"]`; the tests still pass |
 | Upload says the connection string is missing | The variable is set per terminal window | Set `$env:AZURE_STORAGE_CONNECTION_STRING` again in the current window |
 | `RequestDisallowedByAzure` | The student subscription allows only some regions | Create the resource in an allowed region (the project uses Italy North) |
-| Synapse cannot be created | Student subscription policy | Use the Python catalog (`build_catalog.py`); the SQL file is ready for a subscription that allows it |
+| Synapse cannot be created | Student subscription policy | Use the Python catalog (`build_catalog.py`); run `src/make_synapse_sql.py` if a subscription that allows it becomes available |
 | Snowflake `START_TIME` shows years like 56133571 | Timestamp unit misread while loading | Use `START_DATE` and `START_HOUR`; Person 3 reloads the column |
 | GitHub Desktop shows no changed files | Files not copied into the repository folder, or ignored by `.gitignore` | Copy them into the cloned folder and check `.gitignore` |
 | The dashboard has no ED data | Old results file | Use the newest `results/` from Person 4 |
