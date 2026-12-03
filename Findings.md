@@ -1,26 +1,24 @@
-# Person 4: Findings
+# Person 5 — Simulation Findings
 
-All numbers come from the Snowflake exports in `data/` and are reproduced by `Healthcare_Analysis.ipynb`. Counts are unweighted; they describe the sample, not national rates.
+## Execution and validation
+The model was run successfully with **SimPy 4.1.2**. The command `python simulation.py --engine simpy` completed all four scenarios with 100 replications per scenario. The resulting scenario output records `engine = simpy` and `data_type = synthetic assumptions`.
 
-## Emergency department (NHAMCS 2019-2022)
-- 66,573 visits; 56,485 have a valid wait (`reported`). Median wait to first provider contact is 14 min and the P90 is 83 min.
-- By year (median / P90 wait, min): 2019: 15 / 97; 2020: 11 / 62; 2021: 14 / 82; 2022: 14 / 91.
-- Longest P90 wait among triage levels: level_3 (88 min, n = 19,983). The groups 'unknown_or_blank' and 'other_code_check_codebook' are data-quality groups, not triage levels, and are left out of this comparison.
-- Early departure flag: 3.43% of NHAMCS visits (2,283).
-- MIMIC demo (222 visits) has no wait time; its total ED stay is not comparable with a wait.
+The command `python -m unittest -v` completed successfully: **4 tests passed, 0 failures, status `OK`**. This includes the engine-equivalence test, which checks that SimPy and the independent reference implementation produce matching results for a controlled test queue.
 
-## Outpatient department
-- Values are recorded stage intervals, not verified queue waits. lab: median 126, P90 503 min (n = 12,156); imaging: median 3, P90 9 min (n = 5,026); prescription: median 0, P90 7 min (n = 50,501); pharmacy: median 1, P90 2 min (n = 226).
-- Most prescription and imaging intervals are 0 minutes, so a single overall mean is misleading; read each stage separately.
+## Scenario results
+The following are the reported averages across 100 replications per scenario:
 
-## Laboratory (PCR workflow logs)
-- Only four activities are explicit waits: Wait for plate validation (median 165.1, P90 426.9 min); Wait for finished plate (median 6.2, P90 20.4 min); Wait for sample delete (median 5.2, P90 17.1 min); Wait for sample (median 0.1, P90 0.3 min).
-- Activities such as `timeout` and `Sleep` are system steps, not patient waiting, and are excluded from the wait ranking.
+| Scenario | Doctors | Mean wait (min) | P90 wait (min) | Patients waiting >30 min (%) | Average queue during opening | Doctor utilization during opening (%) | Overtime (min) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 3 | 80.15 | 147.63 | 77.58 | 19.98 | 96.81 | 18.93 |
+| Add one doctor | 4 | 35.95 | 80.92 | 49.58 | 8.99 | 73.91 | 9.54 |
+| Redistribute appointments | 3 | 19.48 | 39.41 | 24.53 | 4.57 | 92.24 | 40.92 |
+| Combined | 4 | 3.08 | 9.92 | 0.36 | 0.76 | 72.87 | 15.42 |
 
-## Highest P90 among OPD stages and lab wait activities (min 10 intervals)
-- lab (OPD stage (recorded interval)): P90 503 min, median 126 min, n = 12,156. The minimum count of 10 is an analyst choice, not a clinical standard.
+Relative to the simulated baseline, mean waiting time decreased by 55.15% when adding one doctor, 75.69% when redistributing appointments, and 96.16% in the combined scenario. The combined scenario saved an average of 77.07 waiting minutes per patient in this model; the reported approximate paired 95% Monte Carlo confidence interval is 73.48 to 80.67 minutes.
 
-## Limits
-- No staff roster or capacity data exists, so utilization cannot be measured; staffing adequacy is not established.
-- The three sources are different populations and are never joined by patient.
-- Simulation results (Person 5) are separate and use synthetic assumptions.
+## Interpretation
+Within the assumptions of this model, the combined scenario produced the lowest mean waiting time and average queue. Appointment redistribution alone substantially reduced waiting without adding a doctor, but it increased simulated overtime to 40.92 minutes. Adding a doctor alone had the lowest overtime (9.54 minutes) among the tested scenarios. Staffing cost, feasibility, breaks, patient acuity, appointment adherence, and safety constraints were not modeled; therefore, the results do not establish which option is operationally best for a real hospital.
+
+## Limitations and recommended next step
+These are **synthetic simulation results**, not actual hospital measurements. The model has not yet been calibrated against Snowflake patient journey data. SimPy execution and the four passing tests establish that the code ran and passed its implemented checks; they do not prove that the model represents a real hospital accurately. The next step is to calibrate arrival patterns and consultation service-time distributions using validated operational timestamps, then validate the simulated baseline against Person 4's actual KPIs before presenting the what-if results as decision support.
