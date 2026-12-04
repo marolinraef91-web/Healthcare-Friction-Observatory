@@ -22,7 +22,7 @@ No build step, no server, no external libraries: open `index.html` in a browser.
 8. [Interaction guide](#interaction-guide)
 9. [Customizing the dashboard](#customizing-the-dashboard)
 10. [Data-quality notes and known limitations](#data-quality-notes-and-known-limitations)
-11. [Deploying on GitHub Pages](#deploying-on-github-pages)
+
 
 ---
 
